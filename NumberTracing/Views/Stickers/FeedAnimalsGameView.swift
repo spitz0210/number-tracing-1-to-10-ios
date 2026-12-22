@@ -16,6 +16,8 @@ struct FeedAnimalsGameView: View {
     struct FruitTreat: Identifiable {
         let id: String
         let name: String
+        let spokenName: String
+        let measurePhrase: String
         let emoji: String
     }
 
@@ -44,10 +46,10 @@ struct FeedAnimalsGameView: View {
     ]
 
     private let fruits: [FruitTreat] = [
-        FruitTreat(id: "apple", name: "紅蘋果", emoji: "🍎"),
-        FruitTreat(id: "banana", name: "黃香蕉", emoji: "🍌"),
-        FruitTreat(id: "strawberry", name: "大草莓", emoji: "🍓"),
-        FruitTreat(id: "grapes", name: "紫葡萄", emoji: "🍇")
+        FruitTreat(id: "apple", name: "紅蘋果", spokenName: "蘋果", measurePhrase: "一顆蘋果", emoji: "🍎"),
+        FruitTreat(id: "banana", name: "黃香蕉", spokenName: "香蕉", measurePhrase: "一根香蕉", emoji: "🍌"),
+        FruitTreat(id: "strawberry", name: "大草莓", spokenName: "草莓", measurePhrase: "一顆草莓", emoji: "🍓"),
+        FruitTreat(id: "grapes", name: "紫葡萄", spokenName: "葡萄", measurePhrase: "一串葡萄", emoji: "🍇")
     ]
 
     struct FloatingHeart: Identifiable {
@@ -234,7 +236,10 @@ struct FeedAnimalsGameView: View {
         .gesture(
             DragGesture(minimumDistance: 8)
                 .onChanged { value in
-                    draggedFruitId = fruit.id
+                    if draggedFruitId != fruit.id {
+                        draggedFruitId = fruit.id
+                        AudioManager.shared.speak(fruit.spokenName, settings: store.settings)
+                    }
                     dragOffset = value.translation
                 }
                 .onEnded { value in
@@ -253,10 +258,10 @@ struct FeedAnimalsGameView: View {
     private func feedAnimal(with fruit: FruitTreat) {
         sessionFedCount += 1
         store.totalFruitsFed += 1
-        statusText = "請吃了第 \(sessionFedCount) 份\(fruit.name)！\(activeAnimal.happyQuote)"
+        statusText = "請\(activeAnimal.name)吃了\(fruit.measurePhrase)！\(activeAnimal.happyQuote)"
 
         AudioManager.shared.playFruitMunch(settings: store.settings)
-        AudioManager.shared.speak("請吃了第\(sessionFedCount)份\(fruit.name)喔！\(activeAnimal.happyQuote)", settings: store.settings)
+        AudioManager.shared.speak("\(fruit.spokenName)！請\(activeAnimal.name)吃\(fruit.measurePhrase)！\(activeAnimal.happyQuote)", settings: store.settings)
 
         animalHappyBounce = true
         let heart = FloatingHeart(
