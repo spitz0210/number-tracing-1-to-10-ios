@@ -207,8 +207,8 @@ final class AudioManager {
         triggerSuccessHaptic()
     }
 
-    /// 餵小動物吃餅乾的可愛清脆雙音
-    func playCookieMunch(settings: AppSettings) {
+    /// 請小動物吃水果的可愛清脆雙音
+    func playFruitMunch(settings: AppSettings) {
         guard settings.soundEffectsEnabled else { return }
         let vol = 0.22 * settings.soundVolume
         playSoftTone(frequency: 523.25, duration: 0.10, amplitude: vol)

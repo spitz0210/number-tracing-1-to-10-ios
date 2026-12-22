@@ -9,7 +9,7 @@ final class AppStore {
         static let unlockedNumbers = "number_tracing_unlocked_numbers_v1"
         static let completionCounts = "number_tracing_completion_counts_v1"
         static let settings = "number_tracing_settings_v1"
-        static let cookiesFed = "number_tracing_cookies_fed_v1"
+        static let fruitsFed = "number_tracing_fruits_fed_v1"
         static let practiceCurrentRounds = "number_tracing_practice_rounds_v1"
         static let practiceCompletedSets = "number_tracing_practice_sets_v1"
     }
@@ -26,9 +26,9 @@ final class AppStore {
         didSet { saveSettings() }
     }
 
-    var totalCookiesFed: Int {
+    var totalFruitsFed: Int {
         didSet {
-            UserDefaults.standard.set(totalCookiesFed, forKey: StorageKey.cookiesFed)
+            UserDefaults.standard.set(totalFruitsFed, forKey: StorageKey.fruitsFed)
         }
     }
 
@@ -65,7 +65,7 @@ final class AppStore {
             self.settings = AppSettings()
         }
 
-        self.totalCookiesFed = defaults.integer(forKey: StorageKey.cookiesFed)
+        self.totalFruitsFed = defaults.integer(forKey: StorageKey.fruitsFed)
 
         if let data = defaults.data(forKey: StorageKey.practiceCurrentRounds),
            let decoded = try? JSONDecoder().decode([Int: Int].self, from: data) {
@@ -86,7 +86,7 @@ final class AppStore {
         unlockedStickerNumbers.count
     }
 
-    /// 收集滿 10 張貼紙即解鎖「餵小動物吃餅乾」互動小遊戲
+    /// 收集滿 10 張貼紙即解鎖「請小動物吃水果」互動小遊戲
     var isMiniGameUnlocked: Bool {
         unlockedStickerNumbers.count >= 10
     }
@@ -129,7 +129,7 @@ final class AppStore {
     func resetProgress() {
         unlockedStickerNumbers = []
         completionCounts = [:]
-        totalCookiesFed = 0
+        totalFruitsFed = 0
         practiceCurrentRounds = [:]
         practiceCompletedSets = [:]
     }

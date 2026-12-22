@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 專屬貼紙收集冊（Sticker Book）：完成 1 至 10 即可解鎖全部貼紙與「餵小動物吃餅乾」互動小遊戲
+/// 專屬貼紙收集冊（Sticker Book）：完成 1 至 10 即可解鎖全部貼紙與「請小動物吃水果」互動小遊戲
 struct StickerBookView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -84,11 +84,11 @@ struct StickerBookView: View {
 
     private var miniGameBanner: some View {
         HStack(spacing: 16) {
-            Text(store.isMiniGameUnlocked ? "🍪" : "🎁")
+            Text(store.isMiniGameUnlocked ? "🍎" : "🎁")
                 .font(.system(size: 40))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(store.isMiniGameUnlocked ? "全部 10 張收集完成！小遊戲解鎖囉！" : "收集滿 10 張貼紙，就能玩「餵小動物吃餅乾」！")
+                Text(store.isMiniGameUnlocked ? "全部 10 張收集完成！小遊戲解鎖囉！" : "收集滿 10 張貼紙，就能玩「請小動物吃水果」！")
                     .font(.system(size: 18, weight: .bold, design: .rounded))
                     .foregroundStyle(SensoryTheme.primaryInk)
 
@@ -104,7 +104,7 @@ struct StickerBookView: View {
                     AudioManager.shared.playCelebrationChime(settings: store.settings)
                     onOpenMiniGame()
                 } label: {
-                    Label("開始餵餅乾", systemImage: "play.fill")
+                    Label("開始請吃水果", systemImage: "play.fill")
                         .font(.system(size: 17, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 20)

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 集滿 10 張貼紙解鎖的溫和互動小遊戲：餵小動物吃餅乾（無時間壓力、支援拖曳或直接點擊餵食）
+/// 集滿 10 張貼紙解鎖的溫和互動小遊戲：請小動物吃水果（無時間壓力、支援拖曳或直接點擊請吃水果）
 struct FeedAnimalsGameView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -8,14 +8,12 @@ struct FeedAnimalsGameView: View {
     struct AnimalFriend: Identifiable, Equatable {
         let id: String
         let name: String
-        let englishName: String
         let emoji: String
         let happyQuote: String
-        let englishHappyQuote: String
         let colorHex: String
     }
 
-    struct CookieTreat: Identifiable {
+    struct FruitTreat: Identifiable {
         let id: String
         let name: String
         let emoji: String
@@ -25,36 +23,31 @@ struct FeedAnimalsGameView: View {
         AnimalFriend(
             id: "bear",
             name: "抱抱小熊",
-            englishName: "Cuddly Bear",
             emoji: "🐻",
-            happyQuote: "蜂蜜餅乾好好吃喔！謝謝你！",
-            englishHappyQuote: "Yummy honey cookie! Thank you!",
+            happyQuote: "甜甜的水果好好吃喔！謝謝你！",
             colorHex: "#D98A4E"
         ),
         AnimalFriend(
             id: "bunny",
             name: "跳跳小兔",
-            englishName: "Happy Bunny",
             emoji: "🐰",
-            happyQuote: "卡滋卡滋！小兔子好開心！",
-            englishHappyQuote: "Crunch crunch! The bunny is so happy!",
+            happyQuote: "卡滋卡滋！水果好香甜，小兔子好開心！",
             colorHex: "#8C7AE6"
         ),
         AnimalFriend(
             id: "dino",
             name: "微笑恐龍",
-            englishName: "Smiling Dinosaur",
             emoji: "🦕",
-            happyQuote: "大口吃餅乾！你真棒！",
-            englishHappyQuote: "Yum yum! You are awesome!",
+            happyQuote: "大口吃水果！健康又好吃，你真棒！",
             colorHex: "#48A868"
         )
     ]
 
-    private let treats: [CookieTreat] = [
-        CookieTreat(id: "cookie", name: "奶油餅乾", emoji: "🍪"),
-        CookieTreat(id: "cupcake", name: "星星點心", emoji: "🧁"),
-        CookieTreat(id: "strawberry", name: "草莓餅乾", emoji: "🍓")
+    private let fruits: [FruitTreat] = [
+        FruitTreat(id: "apple", name: "紅蘋果", emoji: "🍎"),
+        FruitTreat(id: "banana", name: "黃香蕉", emoji: "🍌"),
+        FruitTreat(id: "strawberry", name: "大草莓", emoji: "🍓"),
+        FruitTreat(id: "grapes", name: "紫葡萄", emoji: "🍇")
     ]
 
     struct FloatingHeart: Identifiable {
@@ -67,9 +60,9 @@ struct FeedAnimalsGameView: View {
     @State private var sessionFedCount: Int = 0
     @State private var animalHappyBounce: Bool = false
     @State private var floatingHearts: [FloatingHeart] = []
-    @State private var draggedTreatId: String?
+    @State private var draggedFruitId: String?
     @State private var dragOffset: CGSize = .zero
-    @State private var statusText: String = "點一點或把餅乾拖給小動物吃喔！"
+    @State private var statusText: String = "點一點或把水果拖給小動物吃喔！"
 
     private var activeAnimal: AnimalFriend {
         animals[selectedAnimalIndex]
@@ -83,14 +76,14 @@ struct FeedAnimalsGameView: View {
             VStack(spacing: 20) {
                 topBar
 
-                // 選擇想餵食的小動物（固定 3 個按鈕）
+                // 選擇想請吃水果的小動物（固定 3 個按鈕）
                 HStack(spacing: 14) {
                     ForEach(Array(animals.enumerated()), id: \.element.id) { index, friend in
                         Button {
                             selectedAnimalIndex = index
                             AudioManager.shared.playSoftTap(settings: store.settings)
-                            AudioManager.shared.speak("換\(friend.name)吃餅乾囉！", settings: store.settings)
-                            statusText = "\(friend.name)張開嘴巴等你餵餅乾喔！"
+                            AudioManager.shared.speak("換請\(friend.name)吃水果囉！", settings: store.settings)
+                            statusText = "\(friend.name)張開嘴巴等你請牠吃水果喔！"
                         } label: {
                             HStack(spacing: 8) {
                                 Text(friend.emoji)
@@ -140,7 +133,7 @@ struct FeedAnimalsGameView: View {
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 16)
 
-                    Text("今天已經餵了 \(sessionFedCount) 塊餅乾（總共 \(store.totalCookiesFed) 塊）")
+                    Text("今天已經請吃了 \(sessionFedCount) 份水果（總共 \(store.totalFruitsFed) 份）")
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
                         .foregroundStyle(SensoryTheme.secondaryInk)
                 }
@@ -152,15 +145,15 @@ struct FeedAnimalsGameView: View {
                         .shadow(color: Color.black.opacity(0.06), radius: 14, x: 0, y: 6)
                 )
 
-                // 餅乾餐盤（支援點擊或往上拖曳餵食，降低操作門檻）
+                // 水果餐盤（支援點擊或往上拖曳，降低操作門檻）
                 VStack(spacing: 10) {
-                    Text("點一下或向上拖曳點心，餵給\(activeAnimal.name)吃！")
+                    Text("點一下或向上拖曳水果，請\(activeAnimal.name)吃喔！")
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
                         .foregroundStyle(SensoryTheme.secondaryInk)
 
-                    HStack(spacing: 22) {
-                        ForEach(treats) { treat in
-                            cookieCard(treat: treat)
+                    HStack(spacing: 16) {
+                        ForEach(fruits) { fruit in
+                            fruitCard(fruit: fruit)
                         }
                     }
                 }
@@ -168,10 +161,10 @@ struct FeedAnimalsGameView: View {
                 .frame(maxWidth: .infinity)
                 .background(
                     RoundedRectangle(cornerRadius: 28, style: .continuous)
-                        .fill(Color(hex: "#FFF7E5"))
+                        .fill(Color(hex: "#F2FAF3"))
                         .overlay(
                             RoundedRectangle(cornerRadius: 28, style: .continuous)
-                                .stroke(Color(hex: "#F2D184"), lineWidth: 2)
+                                .stroke(Color(hex: "#A8DAB5"), lineWidth: 2)
                         )
                 )
             }
@@ -180,7 +173,7 @@ struct FeedAnimalsGameView: View {
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {
-            AudioManager.shared.speak("歡迎來到餵小動物吃餅乾！點一點或把餅乾拿給\(activeAnimal.name)吃喔！", settings: store.settings)
+            AudioManager.shared.speak("歡迎來到請小動物吃水果！點一點或把水果拿給\(activeAnimal.name)吃喔！", settings: store.settings)
         }
     }
 
@@ -204,7 +197,7 @@ struct FeedAnimalsGameView: View {
 
             Spacer()
 
-            Text("🍪 餵小動物吃餅乾")
+            Text("🍎 請小動物吃水果")
                 .font(.system(size: 26, weight: .heavy, design: .rounded))
                 .foregroundStyle(SensoryTheme.primaryInk)
 
@@ -215,14 +208,14 @@ struct FeedAnimalsGameView: View {
         }
     }
 
-    private func cookieCard(treat: CookieTreat) -> some View {
-        let isDragging = (draggedTreatId == treat.id)
+    private func fruitCard(fruit: FruitTreat) -> some View {
+        let isDragging = (draggedFruitId == fruit.id)
 
         return VStack(spacing: 8) {
-            Text(treat.emoji)
-                .font(.system(size: 54))
-            Text(treat.name)
-                .font(.system(size: 16, weight: .bold, design: .rounded))
+            Text(fruit.emoji)
+                .font(.system(size: 50))
+            Text(fruit.name)
+                .font(.system(size: 15, weight: .bold, design: .rounded))
                 .foregroundStyle(SensoryTheme.primaryInk)
         }
         .frame(maxWidth: .infinity)
@@ -236,34 +229,34 @@ struct FeedAnimalsGameView: View {
         .scaleEffect(isDragging ? 1.12 : 1.0)
         .zIndex(isDragging ? 10 : 1)
         .onTapGesture {
-            feedAnimal(with: treat)
+            feedAnimal(with: fruit)
         }
         .gesture(
             DragGesture(minimumDistance: 8)
                 .onChanged { value in
-                    draggedTreatId = treat.id
+                    draggedFruitId = fruit.id
                     dragOffset = value.translation
                 }
                 .onEnded { value in
                     let draggedUpEnough = value.translation.height < -65
                     withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                        draggedTreatId = nil
+                        draggedFruitId = nil
                         dragOffset = .zero
                     }
                     if draggedUpEnough {
-                        feedAnimal(with: treat)
+                        feedAnimal(with: fruit)
                     }
                 }
         )
     }
 
-    private func feedAnimal(with treat: CookieTreat) {
+    private func feedAnimal(with fruit: FruitTreat) {
         sessionFedCount += 1
-        store.totalCookiesFed += 1
-        statusText = "吃了第 \(sessionFedCount) 塊\(treat.name)！\(activeAnimal.happyQuote)"
+        store.totalFruitsFed += 1
+        statusText = "請吃了第 \(sessionFedCount) 份\(fruit.name)！\(activeAnimal.happyQuote)"
 
-        AudioManager.shared.playCookieMunch(settings: store.settings)
-        AudioManager.shared.speak("吃了第\(sessionFedCount)塊喔！\(activeAnimal.happyQuote)", settings: store.settings)
+        AudioManager.shared.playFruitMunch(settings: store.settings)
+        AudioManager.shared.speak("請吃了第\(sessionFedCount)份\(fruit.name)喔！\(activeAnimal.happyQuote)", settings: store.settings)
 
         animalHappyBounce = true
         let heart = FloatingHeart(

@@ -116,8 +116,8 @@ struct HomeView: View {
                     onOpenMiniGame()
                 } label: {
                     HStack(spacing: 6) {
-                        Text("🍪")
-                        Text("餵餅乾")
+                        Text("🍎")
+                        Text("吃水果")
                             .font(.system(size: 16, weight: .bold, design: .rounded))
                             .foregroundStyle(.white)
                     }
