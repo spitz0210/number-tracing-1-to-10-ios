@@ -17,7 +17,7 @@ final class TracingEngineTests: XCTestCase {
         }
     }
 
-    func testTracingAllNumbersOneThroughTenCompletesWithMagneticSnapping() {
+    func testTracingAllNumbersOneThroughTenPreservesRawPointsWithoutSnapping() {
         for number in 1...10 {
             let engine = TracingEngine(number: number, forgivenessLevel: .extraGentle)
             XCTAssertFalse(engine.isNumberComplete)
@@ -29,13 +29,14 @@ final class TracingEngineTests: XCTestCase {
                     return
                 }
 
-                // 刻意加入輕微偏移測試動態磁吸容錯
+                // 加入輕微偏移，驗證保留原始真實筆跡座標（不進行磁吸拉扯）
                 let slightlyOffsetStart = CGPoint(x: first.x + 0.03, y: first.y - 0.02)
                 let startEvent = engine.beginTouch(at: slightlyOffsetStart)
-                if case .progressed = startEvent {
-                    // 預期進入吸附前進狀態
+                if case .progressed(let recordedPoint, _) = startEvent {
+                    XCTAssertEqual(recordedPoint.x, slightlyOffsetStart.x, accuracy: 0.0001, "不應磁吸修改 X 座標")
+                    XCTAssertEqual(recordedPoint.y, slightlyOffsetStart.y, accuracy: 0.0001, "不應磁吸修改 Y 座標")
                 } else {
-                    XCTFail("數字 \(number) 第 \(strokeIdx + 1) 筆起點微偏應可磁吸開始，實際：\(startEvent)")
+                    XCTFail("數字 \(number) 第 \(strokeIdx + 1) 筆起點微偏應可開始，實際：\(startEvent)")
                 }
 
                 var finishedStroke = false
@@ -43,6 +44,9 @@ final class TracingEngineTests: XCTestCase {
                     let jittered = CGPoint(x: pt.x + 0.02, y: pt.y - 0.02)
                     let event = engine.moveTouch(to: jittered)
                     switch event {
+                    case .progressed(let recordedPoint, _):
+                        XCTAssertEqual(recordedPoint.x, jittered.x, accuracy: 0.0001)
+                        XCTAssertEqual(recordedPoint.y, jittered.y, accuracy: 0.0001)
                     case .strokeCompleted, .numberCompleted:
                         finishedStroke = true
                     default:

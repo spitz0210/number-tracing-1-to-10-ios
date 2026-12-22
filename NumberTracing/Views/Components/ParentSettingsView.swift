@@ -51,7 +51,7 @@ struct ParentSettingsView: View {
                 }
 
                 Section("描寫引導與視覺回饋") {
-                    Picker("磁吸容錯程度", selection: $bindableStore.settings.forgivenessLevel) {
+                    Picker("描寫判定容錯", selection: $bindableStore.settings.forgivenessLevel) {
                         ForEach(ForgivenessLevel.allCases) { level in
                             Text(level.displayName).tag(level)
                         }

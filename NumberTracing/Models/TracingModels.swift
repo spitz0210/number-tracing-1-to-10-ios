@@ -26,7 +26,7 @@ enum TrailStyle: String, CaseIterable, Identifiable, Codable, Sendable {
     }
 }
 
-/// 磁吸容錯等級，適應不同精細動作發展程度
+/// 描寫進度判定的容錯等級，適應不同精細動作發展程度（無磁吸拉扯，完整呈現實際手寫筆跡）
 enum ForgivenessLevel: String, CaseIterable, Identifiable, Codable, Sendable {
     case standard = "standard"
     case extraGentle = "extraGentle"
@@ -36,28 +36,20 @@ enum ForgivenessLevel: String, CaseIterable, Identifiable, Codable, Sendable {
     var displayName: String {
         switch self {
         case .standard: return "標準引導"
-        case .extraGentle: return "高容錯磁吸"
+        case .extraGentle: return "高容錯判定"
         }
     }
 
-    /// 相對於畫布短邊的磁吸半徑比例
-    var normalizedSnapRadius: CGFloat {
+    /// 相對於畫布短邊的軌道判定寬容半徑比例（僅用於進度判定，不會拉扯或吸附筆跡）
+    var normalizedToleranceRadius: CGFloat {
         switch self {
         case .standard: return 0.14
         case .extraGentle: return 0.19
         }
     }
 
-    /// 觸控點向中心軌跡吸附的強度（0...1）
-    var magneticStrength: CGFloat {
-        switch self {
-        case .standard: return 0.72
-        case .extraGentle: return 0.88
-        }
-    }
-
-    /// 達成該比例時自動柔和補齊至筆畫終點，降低收尾挫折
-    var autoCompleteThreshold: CGFloat {
+    /// 達成該比例時視為完成此筆畫，降低幼童收尾挫折
+    var completionThreshold: CGFloat {
         switch self {
         case .standard: return 0.91
         case .extraGentle: return 0.86

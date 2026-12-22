@@ -3,8 +3,8 @@ import CoreGraphics
 
 /// 單次觸控移動後的引擎回饋事件
 enum TracingStepEvent: Equatable, Sendable {
-    /// 正常吸附前進（回傳已吸附至軌道的正規化點位與進度 0...1）
-    case progressed(snappedPoint: CGPoint, strokeProgress: CGFloat)
+    /// 正常沿軌道前進（回傳實際原始正規化筆跡點位與進度 0...1，不進行磁吸修正）
+    case progressed(point: CGPoint, strokeProgress: CGFloat)
     /// 單一筆畫完成（尚有下一筆畫）
     case strokeCompleted(completedStrokeIndex: Int)
     /// 整個數字的所有筆畫皆完成
@@ -17,7 +17,7 @@ enum TracingStepEvent: Equatable, Sendable {
     case idle
 }
 
-/// 數字描寫核心引擎：負責筆順管理、動態磁吸修正、進度追蹤與無挫折引導
+/// 數字描寫核心引擎：負責筆順管理、真實筆跡記錄、進度追蹤與無挫折引導（無磁吸拉扯）
 final class TracingEngine {
     let number: Int
     let guideStrokes: [GuideStroke]
@@ -98,7 +98,7 @@ final class TracingEngine {
         isDraggingActiveStroke = false
     }
 
-    /// 開始觸控（輸入正規化座標 0...1）
+    /// 開始觸控（輸入正規化座標 0...1，保留原始手寫位置不做磁吸）
     @discardableResult
     func beginTouch(at normalizedPoint: CGPoint) -> TracingStepEvent {
         guard !isNumberComplete else { return .idle }
@@ -107,20 +107,14 @@ final class TracingEngine {
 
         let target = points[min(currentPointIndex, points.count - 1)]
         let dist = hypot(normalizedPoint.x - target.x, normalizedPoint.y - target.y)
-        let startRadius = forgivenessLevel.normalizedSnapRadius * 1.25
+        let startRadius = forgivenessLevel.normalizedToleranceRadius * 1.25
 
         if dist <= startRadius {
             isDraggingActiveStroke = true
             consecutiveOffPathMoves = 0
-            let snapped = blend(from: normalizedPoint, to: target, strength: forgivenessLevel.magneticStrength)
-            if activeTracedNormalizedPoints.isEmpty {
-                activeTracedNormalizedPoints.append(points[0])
-            }
-            if activeTracedNormalizedPoints.last != snapped {
-                activeTracedNormalizedPoints.append(snapped)
-            }
+            appendRawPoint(normalizedPoint)
             return .progressed(
-                snappedPoint: snapped,
+                point: normalizedPoint,
                 strokeProgress: CGFloat(currentPointIndex) / CGFloat(max(points.count - 1, 1))
             )
         } else {
@@ -134,23 +128,19 @@ final class TracingEngine {
         }
     }
 
-    /// 持續拖曳觸控（支援手指與 Apple Pencil 連續點位）
+    /// 持續拖曳觸控（1:1 呈現真實手寫筆跡，不進行任何磁吸修正）
     @discardableResult
     func moveTouch(to normalizedPoint: CGPoint) -> TracingStepEvent {
         guard !isNumberComplete else { return .idle }
         let points = currentGuidePoints
         guard points.count >= 2 else { return .idle }
 
-        // 若起手時稍微偏離，但滑動過程中進入目標點附近，仍溫柔自動接上軌道
+        // 若起手時稍微偏離，滑動經過目標起點附近時仍可自然開始
         if !isDraggingActiveStroke {
-            let beginEvent = beginTouch(at: normalizedPoint)
-            if case .progressed = beginEvent {
-                return beginEvent
-            }
-            return beginEvent
+            return beginTouch(at: normalizedPoint)
         }
 
-        // 在合理前瞻視窗內搜尋最近軌道點，避免跳筆或切西瓜，同時維持順暢手感
+        // 在合理前瞻視窗內檢查是否接近軌道，以推進脈動光點與完成度
         let maxLookahead = max(14, points.count / 4)
         let searchEnd = min(points.count - 1, currentPointIndex + maxLookahead)
         let searchStart = max(0, currentPointIndex - 2)
@@ -167,8 +157,8 @@ final class TracingEngine {
             }
         }
 
-        let snapRadius = forgivenessLevel.normalizedSnapRadius
-        guard bestDistance <= snapRadius else {
+        let toleranceRadius = forgivenessLevel.normalizedToleranceRadius
+        guard bestDistance <= toleranceRadius else {
             consecutiveOffPathMoves += 1
             if consecutiveOffPathMoves >= 18 {
                 consecutiveOffPathMoves = 0
@@ -178,45 +168,35 @@ final class TracingEngine {
         }
 
         consecutiveOffPathMoves = 0
+        appendRawPoint(normalizedPoint)
 
-        // 只往前推進（不因手抖倒退），並依序補點讓彩虹筆跡連續無斷裂
         if bestIndex > currentPointIndex {
-            for stepIdx in (currentPointIndex + 1)...bestIndex {
-                let guidePt = points[stepIdx]
-                let snapped: CGPoint
-                if stepIdx == bestIndex {
-                    snapped = blend(
-                        from: normalizedPoint,
-                        to: guidePt,
-                        strength: forgivenessLevel.magneticStrength
-                    )
-                } else {
-                    snapped = guidePt
-                }
-                activeTracedNormalizedPoints.append(snapped)
-            }
             currentPointIndex = bestIndex
         }
 
         let progress = CGFloat(currentPointIndex) / CGFloat(points.count - 1)
 
-        // 達到高容錯自動完成門檻，柔和補齊尾段建立成就感
-        if progress >= forgivenessLevel.autoCompleteThreshold {
-            if currentPointIndex < points.count - 1 {
-                for remainingIdx in (currentPointIndex + 1)..<points.count {
-                    activeTracedNormalizedPoints.append(points[remainingIdx])
-                }
-            }
+        // 達到完成門檻時直接完成此筆畫（保留孩子真實寫出的筆跡，不額外補畫引導線）
+        if progress >= forgivenessLevel.completionThreshold {
             return finishCurrentStroke()
         }
 
-        let snappedDisplay = activeTracedNormalizedPoints.last ?? points[currentPointIndex]
-        return .progressed(snappedPoint: snappedDisplay, strokeProgress: progress)
+        return .progressed(point: normalizedPoint, strokeProgress: progress)
     }
 
     /// 結束觸控（幼童中途抬手也沒關係，進度會保留並亮起目前的脈動光點等待繼續）
     func endTouch() {
         isDraggingActiveStroke = false
+    }
+
+    private func appendRawPoint(_ point: CGPoint) {
+        if let last = activeTracedNormalizedPoints.last {
+            if hypot(point.x - last.x, point.y - last.y) >= 0.004 {
+                activeTracedNormalizedPoints.append(point)
+            }
+        } else {
+            activeTracedNormalizedPoints.append(point)
+        }
     }
 
     private func finishCurrentStroke() -> TracingStepEvent {
@@ -235,13 +215,5 @@ final class TracingEngine {
             isNumberComplete = true
             return .numberCompleted
         }
-    }
-
-    private func blend(from raw: CGPoint, to guide: CGPoint, strength: CGFloat) -> CGPoint {
-        let s = max(0, min(1, strength))
-        return CGPoint(
-            x: raw.x + (guide.x - raw.x) * s,
-            y: raw.y + (guide.y - raw.y) * s
-        )
     }
 }

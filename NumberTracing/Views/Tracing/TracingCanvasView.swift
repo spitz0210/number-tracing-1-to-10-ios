@@ -265,8 +265,8 @@ final class TracingTouchUIView: UIView {
 
     private func handleEngineEvent(_ result: TracingStepEvent) {
         switch result {
-        case .progressed(let snappedNormalized, _):
-            let viewPoint = toViewPoint(snappedNormalized)
+        case .progressed(let rawNormalized, _):
+            let viewPoint = toViewPoint(rawNormalized)
             delegate?.tracingView(self, didEmitSparkleAt: viewPoint)
             delegate?.tracingView(self, didUpdateProgress: engine.overallProgress)
             setNeedsDisplay()
