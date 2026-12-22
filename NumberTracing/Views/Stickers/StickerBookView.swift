@@ -5,6 +5,7 @@ struct StickerBookView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
+    let onReturnHome: () -> Void
     let onOpenMiniGame: () -> Void
     let onPracticeNumber: (Int) -> Void
 
@@ -48,9 +49,9 @@ struct StickerBookView: View {
         HStack {
             Button {
                 AudioManager.shared.playSoftTap(settings: store.settings)
-                dismiss()
+                onReturnHome()
             } label: {
-                Label("回主選單", systemImage: "chevron.left")
+                Label("返回首頁", systemImage: "house.fill")
                     .font(.system(size: 16, weight: .bold, design: .rounded))
                     .foregroundStyle(SensoryTheme.primaryInk)
                     .padding(.horizontal, 16)
@@ -84,8 +85,12 @@ struct StickerBookView: View {
 
     private var miniGameBanner: some View {
         HStack(spacing: 16) {
-            Text(store.isMiniGameUnlocked ? "🍎" : "🎁")
-                .font(.system(size: 40))
+            if store.isMiniGameUnlocked {
+                UnitIllustrationView(assetName: "unit_2_apple", fallbackEmoji: "🍎", size: 54)
+            } else {
+                Text("🎁")
+                    .font(.system(size: 40))
+            }
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(store.isMiniGameUnlocked ? "全部 10 張收集完成！小遊戲解鎖囉！" : "收集滿 10 張貼紙，就能玩「請小動物吃水果」！")
@@ -166,7 +171,7 @@ struct StickerBookView: View {
                 ZStack {
                     Circle()
                         .fill(unlocked ? item.softBackgroundColor : Color(hex: "#F1F5F9"))
-                        .frame(width: 84, height: 84)
+                        .frame(width: 118, height: 118)
                         .overlay(
                             Circle()
                                 .strokeBorder(
@@ -175,11 +180,19 @@ struct StickerBookView: View {
                                 )
                         )
 
-                    Text(unlocked ? item.stickerEmoji : "❓")
-                        .font(.system(size: unlocked ? 48 : 34))
-                        .opacity(unlocked ? 1.0 : 0.45)
-                        .scaleEffect(isBouncing ? 1.2 : 1.0)
+                    if unlocked {
+                        UnitIllustrationView(
+                            assetName: item.illustrationAssetName,
+                            fallbackEmoji: item.stickerEmoji,
+                            size: 98
+                        )
+                        .scaleEffect(isBouncing ? 1.16 : 1.0)
                         .animation(.spring(response: 0.3, dampingFraction: 0.55), value: isBouncing)
+                    } else {
+                        Text("❓")
+                            .font(.system(size: 38))
+                            .opacity(0.45)
+                    }
                 }
 
                 Text(unlocked ? item.stickerTitle : "去寫數字 \(item.id)")

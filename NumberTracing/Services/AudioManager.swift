@@ -18,6 +18,9 @@ final class AudioManager {
 
     private var lastSparkleSoundTime: TimeInterval = 0
     private var lastGuidanceSpeechTime: TimeInterval = 0
+    private var lastTracingPraiseIndex: Int = -1
+    private var lastPracticePraiseIndex: Int = -1
+    private var lastTenRoundPraiseIndex: Int = -1
 
     /// 柔和五聲音階頻率（C5, D5, E5, G5, A5, C6, D6, E6, G6, A6），永遠和諧不刺耳
     private let pentatonicFrequencies: [Double] = [
@@ -146,6 +149,114 @@ final class AudioManager {
             return anyTW
         }
         return AVSpeechSynthesisVoice(language: "zh-TW")
+    }
+
+    // MARK: - 寫完後多變的英文正向稱讚（AVSpeechSynthesizer en-US）
+
+    /// 以溫暖有活力的英文語音朗讀稱讚句子
+    func speakEnglish(_ text: String, settings: AppSettings, interrupt: Bool = true) {
+        guard settings.voiceEnabled else { return }
+
+        if interrupt && speechSynthesizer.isSpeaking {
+            speechSynthesizer.stopSpeaking(at: .immediate)
+        }
+
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = preferredEnglishVoice()
+        utterance.rate = max(0.32, min(0.54, settings.speechRate + 0.02))
+        utterance.pitchMultiplier = 1.10
+        utterance.volume = max(0.1, min(1.0, settings.soundVolume))
+        utterance.preUtteranceDelay = 0.02
+        utterance.postUtteranceDelay = 0.05
+
+        speechSynthesizer.speak(utterance)
+    }
+
+    /// 描寫完成一個數字時，隨機輪換各種熱情的英文稱讚（不連續重複同一句）
+    func speakEnglishWritingPraise(for item: NumberItem, settings: AppSettings) {
+        let praises = [
+            "Awesome job! You wrote number \(item.englishWord)!",
+            "Way to go! You are a superstar!",
+            "Wonderful writing! I am so proud of you!",
+            "Fantastic! High five, little artist!",
+            "Amazing work! Number \(item.englishWord) looks great!",
+            "Bravo! You did an awesome job!",
+            "Yay! You are getting better and better!",
+            "Super duper! What a wonderful number \(item.englishWord)!",
+            "You nailed it! Keep up the great work!",
+            "Brilliant! You unlocked the \(item.englishStickerTitle) sticker!"
+        ]
+        let idx = nextNonRepeatingIndex(count: praises.count, previous: lastTracingPraiseIndex)
+        lastTracingPraiseIndex = idx
+        speakEnglish(praises[idx], settings: settings, interrupt: true)
+    }
+
+    /// 運筆練習模式每寫完一次或完成 10 次時，以多變的英文稱讚鼓勵
+    func speakEnglishPracticeRoundPraise(
+        round: Int,
+        isAllTenDone: Bool,
+        item: NumberItem,
+        settings: AppSettings
+    ) {
+        if isAllTenDone {
+            let grandPraises = [
+                "Hooray! You finished all ten times! You are a writing champion!",
+                "Unbelievable! Ten out of ten! High five, superstar!",
+                "Awesome job! You practiced number \(item.englishWord) ten times! So proud of you!",
+                "Bravo! Ten out of ten! What a fantastic writer you are!",
+                "Amazing! You did every single one! Way to go!"
+            ]
+            let idx = nextNonRepeatingIndex(count: grandPraises.count, previous: lastTenRoundPraiseIndex)
+            lastTenRoundPraiseIndex = idx
+            speakEnglish(grandPraises[idx], settings: settings, interrupt: true)
+            return
+        }
+
+        let quickPraises = [
+            "Nice job!",
+            "Awesome!",
+            "Great writing!",
+            "You rock!",
+            "Wonderful!",
+            "Fantastic!",
+            "Superstar!",
+            "Way to go!",
+            "Well done!",
+            "Amazing!"
+        ]
+        let idx = nextNonRepeatingIndex(count: quickPraises.count, previous: lastPracticePraiseIndex)
+        lastPracticePraiseIndex = idx
+
+        if round == PracticeSessionState.outlineRounds {
+            speakEnglish("\(quickPraises[idx]) Now try writing number \(item.englishWord) on the white paper!", settings: settings, interrupt: true)
+        } else {
+            speakEnglish("\(quickPraises[idx]) Round \(round) complete!", settings: settings, interrupt: true)
+        }
+    }
+
+    private func nextNonRepeatingIndex(count: Int, previous: Int) -> Int {
+        guard count > 1 else { return 0 }
+        var candidate = Int.random(in: 0..<count)
+        if candidate == previous {
+            candidate = (candidate + 1) % count
+        }
+        return candidate
+    }
+
+    private func preferredEnglishVoice() -> AVSpeechSynthesisVoice? {
+        let usVoices = AVSpeechSynthesisVoice.speechVoices().filter {
+            $0.language.lowercased() == "en-us"
+        }
+        if let premium = usVoices.first(where: { $0.quality == .premium }) {
+            return premium
+        }
+        if let enhanced = usVoices.first(where: { $0.quality == .enhanced }) {
+            return enhanced
+        }
+        if let standardUS = AVSpeechSynthesisVoice(language: "en-US") {
+            return standardUS
+        }
+        return AVSpeechSynthesisVoice(language: "en")
     }
 
     // MARK: - 溫和合成音效（無突發尖銳雜音）

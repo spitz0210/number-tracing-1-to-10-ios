@@ -8,7 +8,7 @@ enum AppRoute: Hashable {
     case feedAnimalsGame
 }
 
-/// 根視圖與固定可預測的頁面切換容器
+/// 根視圖與固定可預測的頁面切換容器（所有操作頁面皆支援一鍵返回首頁）
 struct ContentView: View {
     @Environment(AppStore.self) private var store
     @State private var path: [AppRoute] = []
@@ -34,6 +34,9 @@ struct ContentView: View {
                 case .tracing(let number):
                     TracingView(
                         currentNumber: number,
+                        onReturnHome: {
+                            path.removeAll()
+                        },
                         onNavigateToStickers: {
                             path = [.stickerBook]
                         },
@@ -43,10 +46,18 @@ struct ContentView: View {
                     )
 
                 case .practiceMode(let initialNumber):
-                    PracticeModeView(initialNumber: initialNumber)
+                    PracticeModeView(
+                        initialNumber: initialNumber,
+                        onReturnHome: {
+                            path.removeAll()
+                        }
+                    )
 
                 case .stickerBook:
                     StickerBookView(
+                        onReturnHome: {
+                            path.removeAll()
+                        },
                         onOpenMiniGame: {
                             path.append(.feedAnimalsGame)
                         },
@@ -56,7 +67,11 @@ struct ContentView: View {
                     )
 
                 case .feedAnimalsGame:
-                    FeedAnimalsGameView()
+                    FeedAnimalsGameView(
+                        onReturnHome: {
+                            path.removeAll()
+                        }
+                    )
                 }
             }
         }

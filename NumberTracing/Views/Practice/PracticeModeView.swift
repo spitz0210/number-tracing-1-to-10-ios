@@ -17,6 +17,8 @@ struct PracticeModeView: View {
     @State private var selectedInkIndex: Int = 0
     @State private var showTenRoundCelebration: Bool = false
 
+    let onReturnHome: () -> Void
+
     private struct InkOption: Identifiable {
         let id: Int
         let name: String
@@ -31,10 +33,11 @@ struct PracticeModeView: View {
         InkOption(id: 3, name: "柔紫筆", swiftUIColor: Color(hex: "#7A68D6"), uiColor: UIColor(red: 0.48, green: 0.41, blue: 0.84, alpha: 1.0))
     ]
 
-    init(initialNumber: Int = 1) {
+    init(initialNumber: Int = 1, onReturnHome: @escaping () -> Void = {}) {
         let clamped = max(1, min(10, initialNumber))
         self._selectedNumber = State(initialValue: clamped)
         self._session = State(initialValue: PracticeSessionState(currentRound: 1))
+        self.onReturnHome = onReturnHome
     }
 
     private var item: NumberItem {
@@ -79,31 +82,24 @@ struct PracticeModeView: View {
         }
     }
 
-    // MARK: - 頂部固定導覽列
+    // MARK: - 頂部固定導覽列（隨時可一鍵返回首頁）
 
     private var topBar: some View {
         HStack(spacing: 14) {
-            if store.settings.requireParentalLockToExitTracing {
-                ParentalLockButton(title: "回選單", systemImage: "house.fill") {
-                    AudioManager.shared.playSoftTap(settings: store.settings)
-                    dismiss()
-                }
-            } else {
-                Button {
-                    AudioManager.shared.playSoftTap(settings: store.settings)
-                    dismiss()
-                } label: {
-                    Label("回選單", systemImage: "house.fill")
-                        .font(.system(size: 16, weight: .bold, design: .rounded))
-                        .foregroundStyle(SensoryTheme.primaryInk)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 11)
-                        .background(
-                            Capsule()
-                                .fill(SensoryTheme.cardSurface.opacity(0.95))
-                                .shadow(color: Color.black.opacity(0.06), radius: 6, x: 0, y: 2)
-                        )
-                }
+            Button {
+                AudioManager.shared.playSoftTap(settings: store.settings)
+                onReturnHome()
+            } label: {
+                Label("返回首頁", systemImage: "house.fill")
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .foregroundStyle(SensoryTheme.primaryInk)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 11)
+                    .background(
+                        Capsule()
+                            .fill(SensoryTheme.cardSurface.opacity(0.95))
+                            .shadow(color: Color.black.opacity(0.06), radius: 6, x: 0, y: 2)
+                    )
             }
 
             VStack(spacing: 2) {
@@ -429,8 +425,11 @@ struct PracticeModeView: View {
                     .padding(.vertical, 6)
                     .background(Capsule().fill(Color(hex: "#EAF7EE")))
 
-                Text(item.stickerEmoji)
-                    .font(.system(size: 80))
+                UnitIllustrationView(
+                    assetName: item.illustrationAssetName,
+                    fallbackEmoji: item.stickerEmoji,
+                    size: 136
+                )
 
                 VStack(spacing: 8) {
                     Text("數字 \(selectedNumber) 練完 10 次囉！")
@@ -513,7 +512,12 @@ struct PracticeModeView: View {
         if finishedAllTen {
             store.markPracticeSetCompleted(for: selectedNumber)
             AudioManager.shared.playCelebrationChime(settings: store.settings)
-            AudioManager.shared.speak("哇！太棒了喔！數字\(item.chineseWord)已經練習完十次了！", settings: store.settings)
+            AudioManager.shared.speakEnglishPracticeRoundPraise(
+                round: finishedRound,
+                isAllTenDone: true,
+                item: item,
+                settings: store.settings
+            )
             withAnimation(.easeOut(duration: 0.22)) {
                 showTenRoundCelebration = true
             }
@@ -522,12 +526,12 @@ struct PracticeModeView: View {
             AudioManager.shared.playCountNote(step: finishedRound, settings: store.settings)
             clearToken += 1
             isPeekingOutline = false
-
-            if session.currentRound == PracticeSessionState.outlineRounds + 1 {
-                AudioManager.shared.speak("好棒喔！兩次描寫都完成了！接下來八次在白紙上自己寫數字\(item.chineseWord)喔！", settings: store.settings)
-            } else {
-                AudioManager.shared.speak("太棒了喔！完成第\(finishedRound)次了！我們再寫一次數字\(item.chineseWord)！", settings: store.settings)
-            }
+            AudioManager.shared.speakEnglishPracticeRoundPraise(
+                round: finishedRound,
+                isAllTenDone: false,
+                item: item,
+                settings: store.settings
+            )
         }
     }
 

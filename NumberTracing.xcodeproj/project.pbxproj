@@ -20,6 +20,7 @@
 		C1F350733EDB534800C5FB0A /* SensoryTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72275718F3DCFB227E5FB6BD /* SensoryTheme.swift */; };
 		D2E4EA652A13EBF2AFC8913B /* ParentSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E947C176F2CF3CBFD67D97F /* ParentSettingsView.swift */; };
 		85B3470F2B729381EC474A43 /* ParentalLockButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFC2537A3DD0F001FD951442 /* ParentalLockButton.swift */; };
+		30BEC6E87FAD4C6AFB3A442D /* UnitIllustrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18D0337D585102AA976B8218 /* UnitIllustrationView.swift */; };
 		077B08B3BD9F09C080C813F0 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A48CBD55DDF13643DA82C98A /* HomeView.swift */; };
 		674CC21E2B4B7F4B3DAC2E43 /* FreehandPracticeCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6E9FC4D84231EE71904B607 /* FreehandPracticeCanvasView.swift */; };
 		652F8ACCE7A51038D7A33C0E /* PracticeModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B94914CA00D8503D3CA23B47 /* PracticeModeView.swift */; };
@@ -58,6 +59,7 @@
 		72275718F3DCFB227E5FB6BD /* SensoryTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SensoryTheme.swift"; path = "NumberTracing/Theme/SensoryTheme.swift"; sourceTree = SOURCE_ROOT; };
 		7E947C176F2CF3CBFD67D97F /* ParentSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ParentSettingsView.swift"; path = "NumberTracing/Views/Components/ParentSettingsView.swift"; sourceTree = SOURCE_ROOT; };
 		DFC2537A3DD0F001FD951442 /* ParentalLockButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ParentalLockButton.swift"; path = "NumberTracing/Views/Components/ParentalLockButton.swift"; sourceTree = SOURCE_ROOT; };
+		18D0337D585102AA976B8218 /* UnitIllustrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UnitIllustrationView.swift"; path = "NumberTracing/Views/Components/UnitIllustrationView.swift"; sourceTree = SOURCE_ROOT; };
 		A48CBD55DDF13643DA82C98A /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HomeView.swift"; path = "NumberTracing/Views/Home/HomeView.swift"; sourceTree = SOURCE_ROOT; };
 		A6E9FC4D84231EE71904B607 /* FreehandPracticeCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FreehandPracticeCanvasView.swift"; path = "NumberTracing/Views/Practice/FreehandPracticeCanvasView.swift"; sourceTree = SOURCE_ROOT; };
 		B94914CA00D8503D3CA23B47 /* PracticeModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PracticeModeView.swift"; path = "NumberTracing/Views/Practice/PracticeModeView.swift"; sourceTree = SOURCE_ROOT; };
@@ -127,6 +129,7 @@
 				72275718F3DCFB227E5FB6BD /* SensoryTheme.swift */,
 				7E947C176F2CF3CBFD67D97F /* ParentSettingsView.swift */,
 				DFC2537A3DD0F001FD951442 /* ParentalLockButton.swift */,
+				18D0337D585102AA976B8218 /* UnitIllustrationView.swift */,
 				A48CBD55DDF13643DA82C98A /* HomeView.swift */,
 				A6E9FC4D84231EE71904B607 /* FreehandPracticeCanvasView.swift */,
 				B94914CA00D8503D3CA23B47 /* PracticeModeView.swift */,
@@ -264,6 +267,7 @@
 				C1F350733EDB534800C5FB0A /* SensoryTheme.swift in Sources */,
 				D2E4EA652A13EBF2AFC8913B /* ParentSettingsView.swift in Sources */,
 				85B3470F2B729381EC474A43 /* ParentalLockButton.swift in Sources */,
+				30BEC6E87FAD4C6AFB3A442D /* UnitIllustrationView.swift in Sources */,
 				077B08B3BD9F09C080C813F0 /* HomeView.swift in Sources */,
 				674CC21E2B4B7F4B3DAC2E43 /* FreehandPracticeCanvasView.swift in Sources */,
 				652F8ACCE7A51038D7A33C0E /* PracticeModeView.swift in Sources */,

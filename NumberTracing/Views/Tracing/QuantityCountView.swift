@@ -16,13 +16,25 @@ struct QuantityCountView: View {
     private var columns: [GridItem] {
         let count: Int
         switch item.id {
-        case 1...3: count = item.id
+        case 1: count = 1
+        case 2: count = 2
+        case 3: count = 3
         case 4: count = 2
         case 5...6: count = 3
         case 7...8: count = 4
         default: count = 5
         }
         return Array(repeating: GridItem(.flexible(), spacing: 10), count: count)
+    }
+
+    private var illustrationSize: CGFloat {
+        switch item.id {
+        case 1: return 132
+        case 2: return 110
+        case 3...4: return 92
+        case 5...6: return 78
+        default: return 66
+        }
     }
 
     var body: some View {
@@ -102,21 +114,25 @@ struct QuantityCountView: View {
             handleTapObject(index: index)
         } label: {
             ZStack(alignment: .topTrailing) {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(isCounted ? item.softBackgroundColor : Color(hex: "#F6F9FC"))
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(isCounted ? item.softBackgroundColor : Color(hex: "#F8FBFE"))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
                             .stroke(
                                 isCounted ? item.accentColor : Color(hex: "#DCE6F2"),
                                 lineWidth: isCounted ? 2.5 : 1.5
                             )
                     )
-                    .frame(minHeight: item.id <= 6 ? 68 : 56)
+                    .frame(minHeight: illustrationSize + 16)
 
-                Text(item.emoji)
-                    .font(.system(size: item.id <= 4 ? 38 : (item.id <= 6 ? 32 : 26)))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .offset(y: floatOffset)
+                UnitIllustrationView(
+                    assetName: item.illustrationAssetName,
+                    fallbackEmoji: item.emoji,
+                    size: illustrationSize
+                )
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(6)
+                .offset(y: floatOffset)
 
                 if isCounted {
                     Text("\(index)")
@@ -128,7 +144,7 @@ struct QuantityCountView: View {
                         .transition(.scale.combined(with: .opacity))
                 }
             }
-            .scaleEffect(isBouncing ? 1.15 : 1.0)
+            .scaleEffect(isBouncing ? 1.12 : 1.0)
             .animation(.spring(response: 0.32, dampingFraction: 0.6), value: isBouncing)
             .animation(.easeOut(duration: 0.2), value: isCounted)
         }

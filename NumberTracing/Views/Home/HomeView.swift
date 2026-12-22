@@ -148,23 +148,26 @@ struct HomeView: View {
             onSelectNumber(item.id)
         } label: {
             ZStack(alignment: .topTrailing) {
-                VStack(spacing: isWide ? 10 : 8) {
+                VStack(spacing: isWide ? 8 : 6) {
                     Text("\(item.id)")
-                        .font(.system(size: isWide ? 64 : 56, weight: .heavy, design: .rounded))
+                        .font(.system(size: isWide ? 56 : 50, weight: .heavy, design: .rounded))
                         .foregroundStyle(item.accentColor)
                         .minimumScaleFactor(0.7)
 
-                    Text(item.emoji)
-                        .font(.system(size: isWide ? 44 : 38))
+                    UnitIllustrationView(
+                        assetName: item.illustrationAssetName,
+                        fallbackEmoji: item.emoji,
+                        size: isWide ? 96 : 84
+                    )
 
-                    Text("\(item.chineseWord)\(item.measureWord)\(item.objectName)")
-                        .font(.system(size: isWide ? 17 : 16, weight: .bold, design: .rounded))
+                    Text("\(item.taiwanQuantityWord)\(item.measureWord)\(item.objectName)")
+                        .font(.system(size: isWide ? 18 : 16, weight: .bold, design: .rounded))
                         .foregroundStyle(SensoryTheme.primaryInk)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, isWide ? 22 : 18)
+                .padding(.vertical, isWide ? 16 : 14)
                 .padding(.horizontal, 10)
                 .background(
                     RoundedRectangle(cornerRadius: SensoryTheme.cornerRadiusLarge, style: .continuous)
@@ -180,15 +183,16 @@ struct HomeView: View {
                 )
 
                 if unlocked {
-                    HStack(spacing: 3) {
+                    HStack(spacing: 4) {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.system(size: 16, weight: .bold))
                             .foregroundStyle(SensoryTheme.completedAccentColor)
-                        Text(item.stickerEmoji)
-                            .font(.system(size: 16))
+                        Image(systemName: "star.fill")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(Color(hex: "#F2B705"))
                     }
                     .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
+                    .padding(.vertical, 5)
                     .background(
                         Capsule()
                             .fill(Color(hex: "#EAF7EE"))
@@ -198,7 +202,7 @@ struct HomeView: View {
             }
         }
         .buttonStyle(GentlePressButtonStyle())
-        .accessibilityLabel("數字 \(item.id)，\(item.chineseWord)\(item.measureWord)\(item.objectName)\(unlocked ? "，已完成" : "")")
+        .accessibilityLabel("數字 \(item.id)，\(item.taiwanQuantityWord)\(item.measureWord)\(item.objectName)\(unlocked ? "，已完成" : "")")
     }
 }
 

@@ -39,16 +39,19 @@ struct CelebrationOverlayView: View {
                 ZStack {
                     Circle()
                         .fill(item.softBackgroundColor)
-                        .frame(width: 132, height: 132)
+                        .frame(width: 170, height: 170)
                         .overlay(
                             Circle()
                                 .stroke(item.accentColor.opacity(0.35), lineWidth: 4)
                         )
 
-                    Text(item.stickerEmoji)
-                        .font(.system(size: 72))
-                        .scaleEffect(cheerBounce ? 1.12 : 0.96)
-                        .offset(y: cheerBounce ? -6 : 2)
+                    UnitIllustrationView(
+                        assetName: item.illustrationAssetName,
+                        fallbackEmoji: item.stickerEmoji,
+                        size: 136
+                    )
+                    .scaleEffect(cheerBounce ? 1.09 : 0.96)
+                    .offset(y: cheerBounce ? -6 : 2)
                 }
 
                 VStack(spacing: 8) {

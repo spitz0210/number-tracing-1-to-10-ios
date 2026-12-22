@@ -6,15 +6,18 @@ struct TracingView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var currentNumber: Int
+    let onReturnHome: () -> Void
     let onNavigateToStickers: () -> Void
     let onNavigateToMiniGame: () -> Void
 
     init(
         currentNumber: Int,
+        onReturnHome: @escaping () -> Void,
         onNavigateToStickers: @escaping () -> Void,
         onNavigateToMiniGame: @escaping () -> Void
     ) {
         self._currentNumber = State(initialValue: currentNumber)
+        self.onReturnHome = onReturnHome
         self.onNavigateToStickers = onNavigateToStickers
         self.onNavigateToMiniGame = onNavigateToMiniGame
     }
@@ -47,7 +50,7 @@ struct TracingView: View {
                     if isWideLayout {
                         HStack(spacing: 22) {
                             sideQuantityColumn
-                                .frame(width: min(360, proxy.size.width * 0.35))
+                                .frame(width: min(420, proxy.size.width * 0.40))
                             tracingCanvasCard
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                         }
@@ -95,31 +98,24 @@ struct TracingView: View {
         }
     }
 
-    // MARK: - 固定頂部控制列（按鈕位置固定不跳動）
+    // MARK: - 固定頂部控制列（按鈕位置固定不跳動，隨時可按返回首頁）
 
     private var topNavigationBar: some View {
         HStack(spacing: 14) {
-            if store.settings.requireParentalLockToExitTracing {
-                ParentalLockButton(title: "回選單", systemImage: "house.fill") {
-                    AudioManager.shared.playSoftTap(settings: store.settings)
-                    dismiss()
-                }
-            } else {
-                Button {
-                    AudioManager.shared.playSoftTap(settings: store.settings)
-                    dismiss()
-                } label: {
-                    Label("回選單", systemImage: "house.fill")
-                        .font(.system(size: 16, weight: .bold, design: .rounded))
-                        .foregroundStyle(SensoryTheme.primaryInk)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 11)
-                        .background(
-                            Capsule()
-                                .fill(SensoryTheme.cardSurface.opacity(0.95))
-                                .shadow(color: Color.black.opacity(0.06), radius: 6, x: 0, y: 2)
-                        )
-                }
+            Button {
+                AudioManager.shared.playSoftTap(settings: store.settings)
+                onReturnHome()
+            } label: {
+                Label("返回首頁", systemImage: "house.fill")
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .foregroundStyle(SensoryTheme.primaryInk)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 11)
+                    .background(
+                        Capsule()
+                            .fill(SensoryTheme.cardSurface.opacity(0.95))
+                            .shadow(color: Color.black.opacity(0.06), radius: 6, x: 0, y: 2)
+                    )
             }
 
             // 中央固定標題與進度條
@@ -129,7 +125,7 @@ struct TracingView: View {
                         .font(.system(size: 24, weight: .heavy, design: .rounded))
                         .foregroundStyle(SensoryTheme.primaryInk)
 
-                    Text("・ \(item.chineseWord)\(item.measureWord)\(item.objectName)")
+                    Text("・ \(item.taiwanQuantityWord)\(item.measureWord)\(item.objectName)")
                         .font(.system(size: 18, weight: .semibold, design: .rounded))
                         .foregroundStyle(SensoryTheme.secondaryInk)
                 }
@@ -340,10 +336,10 @@ struct TracingView: View {
     }
 
     private func handleNumberCompleted() {
-        // 音效與語音即時觸發（< 0.1 秒），並保留約 0.16 秒讓小朋友看清楚最後一筆畫到終點的成果（整體仍在 0.5 秒內）
+        // 音效與多變英文稱讚即時觸發（< 0.1 秒），並保留約 0.16 秒讓小朋友看清楚最後一筆畫到終點的成果（整體仍在 0.5 秒內）
         isFirstUnlock = store.markNumberCompleted(currentNumber)
         AudioManager.shared.playCelebrationChime(settings: store.settings)
-        AudioManager.shared.speak(item.spokenCompletion, settings: store.settings, interrupt: true)
+        AudioManager.shared.speakEnglishWritingPraise(for: item, settings: store.settings)
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(160))
             withAnimation(.easeOut(duration: 0.22)) {

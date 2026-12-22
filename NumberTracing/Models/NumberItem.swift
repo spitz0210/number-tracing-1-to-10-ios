@@ -17,6 +17,23 @@ struct NumberItem: Identifiable, Hashable, Sendable {
     let accentHex: String
     let softBackgroundHex: String
 
+    /// 對應 Assets.xcassets 內的吉卜力水彩單位插畫名稱
+    var illustrationAssetName: String {
+        switch id {
+        case 1: return "unit_1_bear"
+        case 2: return "unit_2_apple"
+        case 3: return "unit_3_bunny"
+        case 4: return "unit_4_car"
+        case 5: return "unit_5_star"
+        case 6: return "unit_6_dino"
+        case 7: return "unit_7_butterfly"
+        case 8: return "unit_8_fish"
+        case 9: return "unit_9_strawberry"
+        case 10: return "unit_10_spaceship"
+        default: return "unit_1_bear"
+        }
+    }
+
     /// 台灣國語量詞讀法（2 搭配量詞時自然讀作「兩」）
     var taiwanQuantityWord: String {
         id == 2 ? "兩" : chineseWord
