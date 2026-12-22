@@ -102,4 +102,44 @@ final class TracingEngineTests: XCTestCase {
         XCTAssertEqual(engine.currentPointIndex, 0)
         XCTAssertTrue(engine.completedStrokeIndices.contains(0))
     }
+
+    func testPracticeSessionStateTwoOutlineAndEightPureWhiteRounds() {
+        var session = PracticeSessionState()
+
+        // 第 1 次：淡淡輪廓
+        XCTAssertEqual(session.currentRound, 1)
+        XCTAssertTrue(session.hasFaintOutline)
+        XCTAssertFalse(session.isPureWhiteFreehand)
+        XCTAssertGreaterThan(session.outlineOpacity, 0.2)
+
+        // 第 2 次：更淡的輪廓
+        let doneAfter1 = session.completeCurrentRound()
+        XCTAssertFalse(doneAfter1)
+        XCTAssertEqual(session.currentRound, 2)
+        XCTAssertTrue(session.hasFaintOutline)
+        XCTAssertGreaterThan(session.outlineOpacity, 0.05)
+        XCTAssertLessThan(session.outlineOpacity, 0.2)
+
+        // 第 3～10 次（接下來 8 次）：單純白底自由手寫（outlineOpacity == 0）
+        for expectedRound in 3...10 {
+            let finished = session.completeCurrentRound()
+            XCTAssertFalse(finished)
+            XCTAssertEqual(session.currentRound, expectedRound)
+            XCTAssertFalse(session.hasFaintOutline)
+            XCTAssertTrue(session.isPureWhiteFreehand)
+            XCTAssertEqual(session.outlineOpacity, 0.0, accuracy: 0.0001)
+        }
+
+        // 完成第 10 次後標記全部完成
+        let finishedAllTen = session.completeCurrentRound()
+        XCTAssertTrue(finishedAllTen)
+        XCTAssertTrue(session.isAllCompleted)
+        XCTAssertEqual(session.completedCount, 10)
+
+        // 重置回到第 1 次淡淡輪廓
+        session.reset()
+        XCTAssertEqual(session.currentRound, 1)
+        XCTAssertFalse(session.isAllCompleted)
+        XCTAssertTrue(session.hasFaintOutline)
+    }
 }

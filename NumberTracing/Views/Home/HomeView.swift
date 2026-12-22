@@ -5,6 +5,7 @@ struct HomeView: View {
     @Environment(AppStore.self) private var store
 
     let onSelectNumber: (Int) -> Void
+    let onOpenPracticeMode: () -> Void
     let onOpenStickers: () -> Void
     let onOpenMiniGame: () -> Void
 
@@ -46,18 +47,43 @@ struct HomeView: View {
     }
 
     private var headerBar: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("數字小探險 1–10")
                     .font(.system(size: 30, weight: .heavy, design: .rounded))
                     .foregroundStyle(SensoryTheme.primaryInk)
 
-                Text("選一個數字，一起描寫拿貼紙吧！")
+                Text("選一個數字描寫拿貼紙，或進入運筆練習！")
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
                     .foregroundStyle(SensoryTheme.secondaryInk)
             }
 
             Spacer()
+
+            // 運筆練習模式固定按鈕（前 2 次淡輪廓 + 後 8 次白底手寫）
+            Button {
+                AudioManager.shared.playSoftTap(settings: store.settings)
+                onOpenPracticeMode()
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "pencil.and.outline")
+                        .foregroundStyle(Color(hex: "#3A82C9"))
+                    Text("運筆練習")
+                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .foregroundStyle(SensoryTheme.primaryInk)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 11)
+                .background(
+                    Capsule()
+                        .fill(Color(hex: "#EAF4FF"))
+                        .overlay(
+                            Capsule()
+                                .stroke(Color(hex: "#7FB6EA"), lineWidth: 2)
+                        )
+                        .shadow(color: Color.black.opacity(0.05), radius: 5, x: 0, y: 2)
+                )
+            }
 
             // 貼紙收集冊固定按鈕
             Button {

@@ -10,6 +10,8 @@ final class AppStore {
         static let completionCounts = "number_tracing_completion_counts_v1"
         static let settings = "number_tracing_settings_v1"
         static let cookiesFed = "number_tracing_cookies_fed_v1"
+        static let practiceCurrentRounds = "number_tracing_practice_rounds_v1"
+        static let practiceCompletedSets = "number_tracing_practice_sets_v1"
     }
 
     var unlockedStickerNumbers: Set<Int> {
@@ -28,6 +30,16 @@ final class AppStore {
         didSet {
             UserDefaults.standard.set(totalCookiesFed, forKey: StorageKey.cookiesFed)
         }
+    }
+
+    /// 每個數字目前的運筆練習回合（1...10）
+    var practiceCurrentRounds: [Int: Int] {
+        didSet { savePracticeRounds() }
+    }
+
+    /// 每個數字完成整輪 10 次運筆練習的次數
+    var practiceCompletedSets: [Int: Int] {
+        didSet { savePracticeSets() }
     }
 
     init() {
@@ -54,6 +66,20 @@ final class AppStore {
         }
 
         self.totalCookiesFed = defaults.integer(forKey: StorageKey.cookiesFed)
+
+        if let data = defaults.data(forKey: StorageKey.practiceCurrentRounds),
+           let decoded = try? JSONDecoder().decode([Int: Int].self, from: data) {
+            self.practiceCurrentRounds = decoded
+        } else {
+            self.practiceCurrentRounds = [:]
+        }
+
+        if let data = defaults.data(forKey: StorageKey.practiceCompletedSets),
+           let decoded = try? JSONDecoder().decode([Int: Int].self, from: data) {
+            self.practiceCompletedSets = decoded
+        } else {
+            self.practiceCompletedSets = [:]
+        }
     }
 
     var unlockedStickerCount: Int {
@@ -82,11 +108,30 @@ final class AppStore {
         return isFirstUnlock
     }
 
+    func practiceRound(for number: Int) -> Int {
+        max(1, min(PracticeSessionState.totalRounds, practiceCurrentRounds[number] ?? 1))
+    }
+
+    func practiceCompletedSetCount(for number: Int) -> Int {
+        practiceCompletedSets[number] ?? 0
+    }
+
+    func setPracticeRound(_ round: Int, for number: Int) {
+        practiceCurrentRounds[number] = max(1, min(PracticeSessionState.totalRounds, round))
+    }
+
+    func markPracticeSetCompleted(for number: Int) {
+        practiceCompletedSets[number, default: 0] += 1
+        practiceCurrentRounds[number] = 1
+    }
+
     /// 家長功能：重置學習進度
     func resetProgress() {
         unlockedStickerNumbers = []
         completionCounts = [:]
         totalCookiesFed = 0
+        practiceCurrentRounds = [:]
+        practiceCompletedSets = [:]
     }
 
     /// 家長／測試功能：快速解鎖全 10 張貼紙以預覽收集冊與互動小遊戲
@@ -107,6 +152,18 @@ final class AppStore {
     private func saveSettings() {
         if let encoded = try? JSONEncoder().encode(settings) {
             UserDefaults.standard.set(encoded, forKey: StorageKey.settings)
+        }
+    }
+
+    private func savePracticeRounds() {
+        if let encoded = try? JSONEncoder().encode(practiceCurrentRounds) {
+            UserDefaults.standard.set(encoded, forKey: StorageKey.practiceCurrentRounds)
+        }
+    }
+
+    private func savePracticeSets() {
+        if let encoded = try? JSONEncoder().encode(practiceCompletedSets) {
+            UserDefaults.standard.set(encoded, forKey: StorageKey.practiceCompletedSets)
         }
     }
 }

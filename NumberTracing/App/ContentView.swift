@@ -3,6 +3,7 @@ import SwiftUI
 /// 應用程式固定導覽路由
 enum AppRoute: Hashable {
     case tracing(Int)
+    case practiceMode(Int)
     case stickerBook
     case feedAnimalsGame
 }
@@ -17,6 +18,9 @@ struct ContentView: View {
             HomeView(
                 onSelectNumber: { number in
                     path.append(.tracing(number))
+                },
+                onOpenPracticeMode: {
+                    path.append(.practiceMode(1))
                 },
                 onOpenStickers: {
                     path.append(.stickerBook)
@@ -37,6 +41,9 @@ struct ContentView: View {
                             path = [.feedAnimalsGame]
                         }
                     )
+
+                case .practiceMode(let initialNumber):
+                    PracticeModeView(initialNumber: initialNumber)
 
                 case .stickerBook:
                     StickerBookView(
