@@ -513,7 +513,7 @@ struct PracticeModeView: View {
         if finishedAllTen {
             store.markPracticeSetCompleted(for: selectedNumber)
             AudioManager.shared.playCelebrationChime(settings: store.settings)
-            AudioManager.shared.speak("哇！太棒了！數字\(item.chineseWord)已經完成十次運筆練習囉！", settings: store.settings)
+            AudioManager.shared.speak("Awesome job! You finished practicing number \(item.englishWord) ten times!", settings: store.settings)
             withAnimation(.easeOut(duration: 0.22)) {
                 showTenRoundCelebration = true
             }
@@ -524,9 +524,9 @@ struct PracticeModeView: View {
             isPeekingOutline = false
 
             if session.currentRound == PracticeSessionState.outlineRounds + 1 {
-                AudioManager.shared.speak("很棒！完成兩次描寫了！接下來八次在白紙上自己寫數字\(item.chineseWord)喔！", settings: store.settings)
+                AudioManager.shared.speak("Great job! You traced it twice. Now write number \(item.englishWord) on the white paper!", settings: store.settings)
             } else {
-                AudioManager.shared.speak("太棒了！完成第\(finishedRound)次！再寫一次數字\(item.chineseWord)！", settings: store.settings)
+                AudioManager.shared.speak("Awesome! Round \(finishedRound) done! Let's write number \(item.englishWord) again!", settings: store.settings)
             }
         }
     }
@@ -545,9 +545,9 @@ struct PracticeModeView: View {
 
     private func announceCurrentStage() {
         if session.hasFaintOutline {
-            AudioManager.shared.speak("練習寫數字\(item.chineseWord)，照著底下淡淡的輪廓慢慢寫喔！", settings: store.settings)
+            AudioManager.shared.speak("Practice number \(item.englishWord). Trace along the light outline slowly!", settings: store.settings)
         } else {
-            AudioManager.shared.speak("練習寫數字\(item.chineseWord)，在白紙上自己寫寫看喔！", settings: store.settings)
+            AudioManager.shared.speak("Practice number \(item.englishWord). Write it on the white paper by yourself!", settings: store.settings)
         }
     }
 }

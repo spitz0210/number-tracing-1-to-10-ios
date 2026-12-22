@@ -14,7 +14,7 @@ struct ParentSettingsView: View {
             Form {
                 Section {
                     Toggle("開啟柔和音效", isOn: $bindableStore.settings.soundEffectsEnabled)
-                    Toggle("開啟繁體中文語音引導", isOn: $bindableStore.settings.voiceEnabled)
+                    Toggle("開啟英文語音引導", isOn: $bindableStore.settings.voiceEnabled)
 
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
@@ -40,7 +40,7 @@ struct ParentSettingsView: View {
 
                     Button {
                         AudioManager.shared.playSoftTap(settings: store.settings)
-                        AudioManager.shared.speak("你好！我們一起來寫數字一到十吧！", settings: store.settings)
+                        AudioManager.shared.speak("Hello! Let's practice writing numbers one to ten together!", settings: store.settings)
                     } label: {
                         Label("試聽目前的音量與語速", systemImage: "speaker.wave.2.fill")
                     }

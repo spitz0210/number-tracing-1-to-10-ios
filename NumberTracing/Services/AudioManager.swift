@@ -73,9 +73,9 @@ final class AudioManager {
         }
     }
 
-    // MARK: - 語音提示（AVSpeechSynthesizer 繁體中文）
+    // MARK: - 語音提示（AVSpeechSynthesizer 英文語音 en-US）
 
-    /// 以清晰、緩慢、溫和的語調朗讀文字
+    /// 以清晰、緩慢、溫和的英文語調朗讀文字
     func speak(_ text: String, settings: AppSettings, interrupt: Bool = true) {
         guard settings.voiceEnabled else { return }
 
@@ -84,7 +84,7 @@ final class AudioManager {
         }
 
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = preferredTraditionalChineseVoice()
+        utterance.voice = preferredEnglishVoice()
         utterance.rate = max(0.30, min(0.55, settings.speechRate))
         utterance.pitchMultiplier = 1.12 // 略微溫暖輕快的童趣音高
         utterance.volume = max(0.1, min(1.0, settings.soundVolume))
@@ -94,16 +94,16 @@ final class AudioManager {
         speechSynthesizer.speak(utterance)
     }
 
-    /// 無挫折溫和語音鼓勵（內建冷卻時間避免重複碎念造成焦慮）
+    /// 無挫折溫和英文語音鼓勵（內建冷卻時間避免重複碎念造成焦慮）
     func speakGentleEncouragement(settings: AppSettings) {
         let now = Date().timeIntervalSinceReferenceDate
         guard now - lastGuidanceSpeechTime >= 4.5 else { return }
         lastGuidanceSpeechTime = now
 
         let prompts = [
-            "我們再試一次看看喔！",
-            "跟著亮亮的小點點慢慢畫喔！",
-            "沒關係，從發光的小點點開始喔！"
+            "Let's try again together!",
+            "Follow the glowing dot slowly!",
+            "That's okay! Start from the bright glowing dot!"
         ]
         let chosen = prompts[Int(now) % prompts.count]
         speak(chosen, settings: settings, interrupt: true)
@@ -115,15 +115,15 @@ final class AudioManager {
         }
     }
 
-    private func preferredTraditionalChineseVoice() -> AVSpeechSynthesisVoice? {
+    private func preferredEnglishVoice() -> AVSpeechSynthesisVoice? {
         let voices = AVSpeechSynthesisVoice.speechVoices()
-        if let enhancedTW = voices.first(where: { $0.language == "zh-TW" && $0.quality == .enhanced }) {
-            return enhancedTW
+        if let enhancedUS = voices.first(where: { $0.language == "en-US" && $0.quality == .enhanced }) {
+            return enhancedUS
         }
-        if let standardTW = AVSpeechSynthesisVoice(language: "zh-TW") {
-            return standardTW
+        if let standardUS = AVSpeechSynthesisVoice(language: "en-US") {
+            return standardUS
         }
-        return AVSpeechSynthesisVoice(language: "zh-Hant")
+        return AVSpeechSynthesisVoice(language: "en")
     }
 
     // MARK: - 溫和合成音效（無突發尖銳雜音）

@@ -8,8 +8,10 @@ struct FeedAnimalsGameView: View {
     struct AnimalFriend: Identifiable, Equatable {
         let id: String
         let name: String
+        let englishName: String
         let emoji: String
         let happyQuote: String
+        let englishHappyQuote: String
         let colorHex: String
     }
 
@@ -20,9 +22,33 @@ struct FeedAnimalsGameView: View {
     }
 
     private let animals: [AnimalFriend] = [
-        AnimalFriend(id: "bear", name: "抱抱小熊", emoji: "🐻", happyQuote: "蜂蜜餅乾好好吃喔！謝謝你！", colorHex: "#D98A4E"),
-        AnimalFriend(id: "bunny", name: "跳跳小兔", emoji: "🐰", happyQuote: "卡滋卡滋！小兔子好開心！", colorHex: "#8C7AE6"),
-        AnimalFriend(id: "dino", name: "微笑恐龍", emoji: "🦕", happyQuote: "大口吃餅乾！你真棒！", colorHex: "#48A868")
+        AnimalFriend(
+            id: "bear",
+            name: "抱抱小熊",
+            englishName: "Cuddly Bear",
+            emoji: "🐻",
+            happyQuote: "蜂蜜餅乾好好吃喔！謝謝你！",
+            englishHappyQuote: "Yummy honey cookie! Thank you!",
+            colorHex: "#D98A4E"
+        ),
+        AnimalFriend(
+            id: "bunny",
+            name: "跳跳小兔",
+            englishName: "Happy Bunny",
+            emoji: "🐰",
+            happyQuote: "卡滋卡滋！小兔子好開心！",
+            englishHappyQuote: "Crunch crunch! The bunny is so happy!",
+            colorHex: "#8C7AE6"
+        ),
+        AnimalFriend(
+            id: "dino",
+            name: "微笑恐龍",
+            englishName: "Smiling Dinosaur",
+            emoji: "🦕",
+            happyQuote: "大口吃餅乾！你真棒！",
+            englishHappyQuote: "Yum yum! You are awesome!",
+            colorHex: "#48A868"
+        )
     ]
 
     private let treats: [CookieTreat] = [
@@ -63,7 +89,7 @@ struct FeedAnimalsGameView: View {
                         Button {
                             selectedAnimalIndex = index
                             AudioManager.shared.playSoftTap(settings: store.settings)
-                            AudioManager.shared.speak("換\(friend.name)吃餅乾囉！", settings: store.settings)
+                            AudioManager.shared.speak("Now it's \(friend.englishName)'s turn for a cookie!", settings: store.settings)
                             statusText = "\(friend.name)張開嘴巴等你餵餅乾喔！"
                         } label: {
                             HStack(spacing: 8) {
@@ -154,7 +180,7 @@ struct FeedAnimalsGameView: View {
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {
-            AudioManager.shared.speak("歡迎來到餵小動物吃餅乾！點一點或把餅乾拿給\(activeAnimal.name)吃喔！", settings: store.settings)
+            AudioManager.shared.speak("Welcome to Feed the Animals! Tap or drag a cookie to \(activeAnimal.englishName)!", settings: store.settings)
         }
     }
 
@@ -237,7 +263,7 @@ struct FeedAnimalsGameView: View {
         statusText = "吃了第 \(sessionFedCount) 塊\(treat.name)！\(activeAnimal.happyQuote)"
 
         AudioManager.shared.playCookieMunch(settings: store.settings)
-        AudioManager.shared.speak("吃了第\(sessionFedCount)塊！\(activeAnimal.happyQuote)", settings: store.settings)
+        AudioManager.shared.speak("Cookie number \(sessionFedCount)! \(activeAnimal.englishHappyQuote)", settings: store.settings)
 
         animalHappyBounce = true
         let heart = FloatingHeart(

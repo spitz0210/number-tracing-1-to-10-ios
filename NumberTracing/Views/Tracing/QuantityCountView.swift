@@ -11,7 +11,7 @@ struct QuantityCountView: View {
     @State private var autoCountTask: Task<Void, Never>?
     @State private var gentleFloat = false
 
-    private let chineseCountWords = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
+    private let englishCountWords = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
 
     private var columns: [GridItem] {
         let count: Int
@@ -145,9 +145,9 @@ struct QuantityCountView: View {
         activeBounceIndex = index
 
         AudioManager.shared.playCountNote(step: countNow, settings: settings)
-        let word = countNow < chineseCountWords.count ? chineseCountWords[countNow] : "\(countNow)"
+        let word = countNow < englishCountWords.count ? englishCountWords[countNow] : "\(countNow)"
         if countNow == item.id {
-            AudioManager.shared.speak("\(word)！一共有\(item.chineseWord)\(item.measureWord)\(item.objectName)！", settings: settings)
+            AudioManager.shared.speak("\(word)! \(item.spokenTotalPhrase)", settings: settings)
         } else {
             AudioManager.shared.speak(word, settings: settings)
         }
@@ -171,7 +171,7 @@ struct QuantityCountView: View {
                 countedIndices.insert(idx)
                 activeBounceIndex = idx
                 AudioManager.shared.playCountNote(step: idx, settings: settings)
-                let word = idx < chineseCountWords.count ? chineseCountWords[idx] : "\(idx)"
+                let word = idx < englishCountWords.count ? englishCountWords[idx] : "\(idx)"
                 AudioManager.shared.speak(word, settings: settings, interrupt: true)
 
                 try? await Task.sleep(for: .milliseconds(720))
@@ -181,7 +181,7 @@ struct QuantityCountView: View {
             }
 
             guard !Task.isCancelled else { return }
-            AudioManager.shared.speak("一共有\(item.chineseWord)\(item.measureWord)\(item.objectName)！", settings: settings)
+            AudioManager.shared.speak(item.spokenTotalPhrase, settings: settings)
             isAutoCounting = false
         }
     }

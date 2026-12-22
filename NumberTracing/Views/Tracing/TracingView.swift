@@ -388,7 +388,7 @@ struct TracingView: View {
     }
 
     private func announceCurrentNumber() {
-        AudioManager.shared.speak("數字\(item.spokenIntro)，跟著發光的小點點畫畫看！", settings: store.settings)
+        AudioManager.shared.speak("Number \(item.englishWord). \(item.englishObjectPhrase). Follow the glowing dot!", settings: store.settings)
     }
 
     private func showGentlePrompt(_ message: String) {
