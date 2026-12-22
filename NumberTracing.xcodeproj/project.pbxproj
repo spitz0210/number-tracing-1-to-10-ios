@@ -1,0 +1,423 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7D8EBC09356601B070F85AA9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A638775F791AFAC952E5A437 /* ContentView.swift */; };
+		C071A08D6819E9C5DB34892C /* NumberTracingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1E34322C38D8B0D014930B /* NumberTracingApp.swift */; };
+		134FC1566181D40473FC3B13 /* TracingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAE6D7DE074EDD16F4FDAC92 /* TracingEngine.swift */; };
+		A344C6FD0CD3A6FE3A398BE5 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B853BCAC2D31EBEFED4DA164 /* AppSettings.swift */; };
+		6EE821A0F487085A08313264 /* NumberItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195466A03ED408F841F6BCF1 /* NumberItem.swift */; };
+		2AD631E194A3BD02BE17ADEA /* StrokeDefinition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8992D6A3793D88414DEC25F0 /* StrokeDefinition.swift */; };
+		EDA827941F2D5D587424737F /* TracingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D7B521A25E74B8948648CBB /* TracingModels.swift */; };
+		8628DD3F2AAB08FFAA36EFEA /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F94EBA6F55C6B1F7F836E020 /* AppStore.swift */; };
+		1FC93E3F56866DEE29E138CF /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7781E0E7459F3DA3F7588C /* AudioManager.swift */; };
+		C1F350733EDB534800C5FB0A /* SensoryTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72275718F3DCFB227E5FB6BD /* SensoryTheme.swift */; };
+		D2E4EA652A13EBF2AFC8913B /* ParentSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E947C176F2CF3CBFD67D97F /* ParentSettingsView.swift */; };
+		85B3470F2B729381EC474A43 /* ParentalLockButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFC2537A3DD0F001FD951442 /* ParentalLockButton.swift */; };
+		077B08B3BD9F09C080C813F0 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A48CBD55DDF13643DA82C98A /* HomeView.swift */; };
+		B1A6FF729A53DAA001ED1568 /* FeedAnimalsGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3AAD62AB446B6758E13B10 /* FeedAnimalsGameView.swift */; };
+		0A5E7C21C1FFF44388A89915 /* StickerBookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E6B7310CC072F3D1C407408 /* StickerBookView.swift */; };
+		9BD4923A2DA1FC67952A521B /* CelebrationOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9075BDB4A8AC4A4F2AB3EEF2 /* CelebrationOverlayView.swift */; };
+		EA9D934B73FE0636BBC0F954 /* ParticleOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39946FC6D28A31F88A6D7C3A /* ParticleOverlayView.swift */; };
+		F850CCB288937730017C7873 /* QuantityCountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666EDFF5C9701FC543346F46 /* QuantityCountView.swift */; };
+		F54D3C7A41F4422084510811 /* TracingCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9D4582977228BC021B694E4 /* TracingCanvasView.swift */; };
+		432544ED21AA5F47658367DE /* TracingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BD5E269282757A963F3B50 /* TracingView.swift */; };
+		59B3141F61BB3A2B39044544 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 076817326A32C80C22FC6087 /* Assets.xcassets */; };
+		270BEA1892F8D225C60F09B7 /* TracingEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6788F3252352D045A2B4A265 /* TracingEngineTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5B0D864BD0A5C80A44B292AA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6439CF22188FA14BBD363342;
+			remoteInfo = NumberTracing;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A638775F791AFAC952E5A437 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContentView.swift"; path = "NumberTracing/App/ContentView.swift"; sourceTree = SOURCE_ROOT; };
+		DE1E34322C38D8B0D014930B /* NumberTracingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NumberTracingApp.swift"; path = "NumberTracing/App/NumberTracingApp.swift"; sourceTree = SOURCE_ROOT; };
+		EAE6D7DE074EDD16F4FDAC92 /* TracingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TracingEngine.swift"; path = "NumberTracing/Engine/TracingEngine.swift"; sourceTree = SOURCE_ROOT; };
+		B853BCAC2D31EBEFED4DA164 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppSettings.swift"; path = "NumberTracing/Models/AppSettings.swift"; sourceTree = SOURCE_ROOT; };
+		195466A03ED408F841F6BCF1 /* NumberItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NumberItem.swift"; path = "NumberTracing/Models/NumberItem.swift"; sourceTree = SOURCE_ROOT; };
+		8992D6A3793D88414DEC25F0 /* StrokeDefinition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StrokeDefinition.swift"; path = "NumberTracing/Models/StrokeDefinition.swift"; sourceTree = SOURCE_ROOT; };
+		8D7B521A25E74B8948648CBB /* TracingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TracingModels.swift"; path = "NumberTracing/Models/TracingModels.swift"; sourceTree = SOURCE_ROOT; };
+		F94EBA6F55C6B1F7F836E020 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppStore.swift"; path = "NumberTracing/Services/AppStore.swift"; sourceTree = SOURCE_ROOT; };
+		BA7781E0E7459F3DA3F7588C /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AudioManager.swift"; path = "NumberTracing/Services/AudioManager.swift"; sourceTree = SOURCE_ROOT; };
+		72275718F3DCFB227E5FB6BD /* SensoryTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SensoryTheme.swift"; path = "NumberTracing/Theme/SensoryTheme.swift"; sourceTree = SOURCE_ROOT; };
+		7E947C176F2CF3CBFD67D97F /* ParentSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ParentSettingsView.swift"; path = "NumberTracing/Views/Components/ParentSettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		DFC2537A3DD0F001FD951442 /* ParentalLockButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ParentalLockButton.swift"; path = "NumberTracing/Views/Components/ParentalLockButton.swift"; sourceTree = SOURCE_ROOT; };
+		A48CBD55DDF13643DA82C98A /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HomeView.swift"; path = "NumberTracing/Views/Home/HomeView.swift"; sourceTree = SOURCE_ROOT; };
+		2A3AAD62AB446B6758E13B10 /* FeedAnimalsGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FeedAnimalsGameView.swift"; path = "NumberTracing/Views/Stickers/FeedAnimalsGameView.swift"; sourceTree = SOURCE_ROOT; };
+		0E6B7310CC072F3D1C407408 /* StickerBookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StickerBookView.swift"; path = "NumberTracing/Views/Stickers/StickerBookView.swift"; sourceTree = SOURCE_ROOT; };
+		9075BDB4A8AC4A4F2AB3EEF2 /* CelebrationOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CelebrationOverlayView.swift"; path = "NumberTracing/Views/Tracing/CelebrationOverlayView.swift"; sourceTree = SOURCE_ROOT; };
+		39946FC6D28A31F88A6D7C3A /* ParticleOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ParticleOverlayView.swift"; path = "NumberTracing/Views/Tracing/ParticleOverlayView.swift"; sourceTree = SOURCE_ROOT; };
+		666EDFF5C9701FC543346F46 /* QuantityCountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "QuantityCountView.swift"; path = "NumberTracing/Views/Tracing/QuantityCountView.swift"; sourceTree = SOURCE_ROOT; };
+		C9D4582977228BC021B694E4 /* TracingCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TracingCanvasView.swift"; path = "NumberTracing/Views/Tracing/TracingCanvasView.swift"; sourceTree = SOURCE_ROOT; };
+		89BD5E269282757A963F3B50 /* TracingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TracingView.swift"; path = "NumberTracing/Views/Tracing/TracingView.swift"; sourceTree = SOURCE_ROOT; };
+		076817326A32C80C22FC6087 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "NumberTracing/Resources/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		427F97C81BC21FD74DA61907 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "NumberTracing/Info.plist"; sourceTree = SOURCE_ROOT; };
+		6788F3252352D045A2B4A265 /* TracingEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TracingEngineTests.swift"; path = "NumberTracingTests/TracingEngineTests.swift"; sourceTree = SOURCE_ROOT; };
+		7BCCADA3021C07D12E775CB5 /* NumberTracing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NumberTracing.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13CE9A6819AD5B20AA06C438 /* NumberTracingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NumberTracingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		56BAF137DAAFD967197255D3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		70069BCF9F458A3D8EA01D11 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5928955287B8089ED2177128 = {
+			isa = PBXGroup;
+			children = (
+				095FEE2E633C50D24407F2D6 /* NumberTracing */,
+				516831D832DDC7318520265A /* NumberTracingTests */,
+				BF7A2D27A78D590BDEF15AF2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BF7A2D27A78D590BDEF15AF2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7BCCADA3021C07D12E775CB5 /* NumberTracing.app */,
+				13CE9A6819AD5B20AA06C438 /* NumberTracingTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		095FEE2E633C50D24407F2D6 /* NumberTracing */ = {
+			isa = PBXGroup;
+			children = (
+				A638775F791AFAC952E5A437 /* ContentView.swift */,
+				DE1E34322C38D8B0D014930B /* NumberTracingApp.swift */,
+				EAE6D7DE074EDD16F4FDAC92 /* TracingEngine.swift */,
+				B853BCAC2D31EBEFED4DA164 /* AppSettings.swift */,
+				195466A03ED408F841F6BCF1 /* NumberItem.swift */,
+				8992D6A3793D88414DEC25F0 /* StrokeDefinition.swift */,
+				8D7B521A25E74B8948648CBB /* TracingModels.swift */,
+				F94EBA6F55C6B1F7F836E020 /* AppStore.swift */,
+				BA7781E0E7459F3DA3F7588C /* AudioManager.swift */,
+				72275718F3DCFB227E5FB6BD /* SensoryTheme.swift */,
+				7E947C176F2CF3CBFD67D97F /* ParentSettingsView.swift */,
+				DFC2537A3DD0F001FD951442 /* ParentalLockButton.swift */,
+				A48CBD55DDF13643DA82C98A /* HomeView.swift */,
+				2A3AAD62AB446B6758E13B10 /* FeedAnimalsGameView.swift */,
+				0E6B7310CC072F3D1C407408 /* StickerBookView.swift */,
+				9075BDB4A8AC4A4F2AB3EEF2 /* CelebrationOverlayView.swift */,
+				39946FC6D28A31F88A6D7C3A /* ParticleOverlayView.swift */,
+				666EDFF5C9701FC543346F46 /* QuantityCountView.swift */,
+				C9D4582977228BC021B694E4 /* TracingCanvasView.swift */,
+				89BD5E269282757A963F3B50 /* TracingView.swift */,
+				076817326A32C80C22FC6087 /* Assets.xcassets */,
+				427F97C81BC21FD74DA61907 /* Info.plist */,
+			);
+			name = NumberTracing;
+			sourceTree = "<group>";
+		};
+		516831D832DDC7318520265A /* NumberTracingTests */ = {
+			isa = PBXGroup;
+			children = (
+				6788F3252352D045A2B4A265 /* TracingEngineTests.swift */,
+			);
+			name = NumberTracingTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6439CF22188FA14BBD363342 /* NumberTracing */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CD616C6EFB25E4F57A09FEDE /* Build configuration list for PBXNativeTarget "NumberTracing" */;
+			buildPhases = (
+				869AA75568406BC6181D282D /* Sources */,
+				56BAF137DAAFD967197255D3 /* Frameworks */,
+				77417434AB4C68AD87C05857 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NumberTracing;
+			productName = NumberTracing;
+			productReference = 7BCCADA3021C07D12E775CB5 /* NumberTracing.app */;
+			productType = "com.apple.product-type.application";
+		};
+		384AED6A9A6E51F8FA09FB01 /* NumberTracingTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B7E2A6BFE3C39E5F4F60AB8F /* Build configuration list for PBXNativeTarget "NumberTracingTests" */;
+			buildPhases = (
+				71AFA7AE312CEA64B8800D83 /* Sources */,
+				70069BCF9F458A3D8EA01D11 /* Frameworks */,
+				8F48A2A39A0F90551A038F9E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0899665CB70B51364FD3EACC /* PBXTargetDependency */,
+			);
+			name = NumberTracingTests;
+			productName = NumberTracingTests;
+			productReference = 13CE9A6819AD5B20AA06C438 /* NumberTracingTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					6439CF22188FA14BBD363342 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					384AED6A9A6E51F8FA09FB01 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = 6439CF22188FA14BBD363342;
+					};
+				};
+			};
+			buildConfigurationList = 4623F89214148A3820E2F59A /* Build configuration list for PBXProject "NumberTracing" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hant";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hant",
+				en,
+				Base,
+			);
+			mainGroup = 5928955287B8089ED2177128;
+			productRefGroup = BF7A2D27A78D590BDEF15AF2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6439CF22188FA14BBD363342 /* NumberTracing */,
+				384AED6A9A6E51F8FA09FB01 /* NumberTracingTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		77417434AB4C68AD87C05857 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59B3141F61BB3A2B39044544 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F48A2A39A0F90551A038F9E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		869AA75568406BC6181D282D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D8EBC09356601B070F85AA9 /* ContentView.swift in Sources */,
+				C071A08D6819E9C5DB34892C /* NumberTracingApp.swift in Sources */,
+				134FC1566181D40473FC3B13 /* TracingEngine.swift in Sources */,
+				A344C6FD0CD3A6FE3A398BE5 /* AppSettings.swift in Sources */,
+				6EE821A0F487085A08313264 /* NumberItem.swift in Sources */,
+				2AD631E194A3BD02BE17ADEA /* StrokeDefinition.swift in Sources */,
+				EDA827941F2D5D587424737F /* TracingModels.swift in Sources */,
+				8628DD3F2AAB08FFAA36EFEA /* AppStore.swift in Sources */,
+				1FC93E3F56866DEE29E138CF /* AudioManager.swift in Sources */,
+				C1F350733EDB534800C5FB0A /* SensoryTheme.swift in Sources */,
+				D2E4EA652A13EBF2AFC8913B /* ParentSettingsView.swift in Sources */,
+				85B3470F2B729381EC474A43 /* ParentalLockButton.swift in Sources */,
+				077B08B3BD9F09C080C813F0 /* HomeView.swift in Sources */,
+				B1A6FF729A53DAA001ED1568 /* FeedAnimalsGameView.swift in Sources */,
+				0A5E7C21C1FFF44388A89915 /* StickerBookView.swift in Sources */,
+				9BD4923A2DA1FC67952A521B /* CelebrationOverlayView.swift in Sources */,
+				EA9D934B73FE0636BBC0F954 /* ParticleOverlayView.swift in Sources */,
+				F850CCB288937730017C7873 /* QuantityCountView.swift in Sources */,
+				F54D3C7A41F4422084510811 /* TracingCanvasView.swift in Sources */,
+				432544ED21AA5F47658367DE /* TracingView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		71AFA7AE312CEA64B8800D83 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				270BEA1892F8D225C60F09B7 /* TracingEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0899665CB70B51364FD3EACC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6439CF22188FA14BBD363342 /* NumberTracing */;
+			targetProxy = 5B0D864BD0A5C80A44B292AA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		EC86DC4F4B4C60C3EC031655 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7BF40F069D95C38DE60AA602 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		0F9FC8EE2C99E07A9753399D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NumberTracing/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.spitz0210.numbertracing;
+				PRODUCT_NAME = NumberTracing;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		1483FA26082F598A11F242FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NumberTracing/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.spitz0210.numbertracing;
+				PRODUCT_NAME = NumberTracing;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		74552497E519648B383D6A90 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.spitz0210.numbertracing.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NumberTracing.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NumberTracing";
+			};
+			name = Debug;
+		};
+		0B861AF66ECE710E9705AE9F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.spitz0210.numbertracing.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NumberTracing.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NumberTracing";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4623F89214148A3820E2F59A /* Build configuration list for PBXProject "NumberTracing" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC86DC4F4B4C60C3EC031655 /* Debug */,
+				7BF40F069D95C38DE60AA602 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CD616C6EFB25E4F57A09FEDE /* Build configuration list for PBXNativeTarget "NumberTracing" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0F9FC8EE2C99E07A9753399D /* Debug */,
+				1483FA26082F598A11F242FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B7E2A6BFE3C39E5F4F60AB8F /* Build configuration list for PBXNativeTarget "NumberTracingTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74552497E519648B383D6A90 /* Debug */,
+				0B861AF66ECE710E9705AE9F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

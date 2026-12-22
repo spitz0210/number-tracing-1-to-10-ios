@@ -1,0 +1,41 @@
+name: NumberTracing
+options:
+  bundleIdPrefix: com.spitz0210
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+  developmentLanguage: zh-Hant
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: false
+targets:
+  NumberTracing:
+    type: application
+    platform: iOS
+    sources:
+      - path: NumberTracing
+    info:
+      path: NumberTracing/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.spitz0210.numbertracing
+        PRODUCT_NAME: NumberTracing
+        INFOPLIST_FILE: NumberTracing/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: true
+  NumberTracingTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: NumberTracingTests
+    dependencies:
+      - target: NumberTracing
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.spitz0210.numbertracing.tests
+        GENERATE_INFOPLIST_FILE: true
