@@ -48,11 +48,19 @@ enum ForgivenessLevel: String, CaseIterable, Identifiable, Codable, Sendable {
         }
     }
 
-    /// 達成該比例時視為完成此筆畫，降低幼童收尾挫折
+    /// 達成該比例且觸控到達終點附近時才算完成，避免最後一筆提早結束
     var completionThreshold: CGFloat {
         switch self {
-        case .standard: return 0.91
-        case .extraGentle: return 0.86
+        case .standard: return 0.98
+        case .extraGentle: return 0.96
+        }
+    }
+
+    /// 觸控必須實際畫到距離筆畫終點多近以內才觸發完成（正規化距離）
+    var normalizedEndPointReachRadius: CGFloat {
+        switch self {
+        case .standard: return 0.06
+        case .extraGentle: return 0.08
         }
     }
 }

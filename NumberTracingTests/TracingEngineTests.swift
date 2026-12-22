@@ -146,4 +146,42 @@ final class TracingEngineTests: XCTestCase {
         XCTAssertFalse(session.isAllCompleted)
         XCTAssertTrue(session.hasFaintOutline)
     }
+
+    func testFinalStrokeDoesNotFinishPrematurelyBeforeEndpoint() {
+        for number in 1...10 {
+            let engine = TracingEngine(number: number, forgivenessLevel: .extraGentle)
+            let lastStrokeIdx = engine.sampledStrokes.count - 1
+
+            // 先完成前面的筆畫（若為多筆畫數字）
+            for strokeIdx in 0..<lastStrokeIdx {
+                let pts = engine.sampledStrokes[strokeIdx]
+                _ = engine.beginTouch(at: pts[0])
+                for pt in pts.dropFirst() {
+                    if case .strokeCompleted = engine.moveTouch(to: pt) { break }
+                }
+                engine.endTouch()
+            }
+
+            // 最後一筆畫到約 85% 時絕不應提早結束
+            let finalPoints = engine.sampledStrokes[lastStrokeIdx]
+            let cutoffIndex = Int(Double(finalPoints.count - 1) * 0.85)
+            _ = engine.beginTouch(at: finalPoints[0])
+            for idx in 1...cutoffIndex {
+                let event = engine.moveTouch(to: finalPoints[idx])
+                XCTAssertNotEqual(event, .numberCompleted, "數字 \(number) 最後一筆在 85% 處不應提早結束")
+            }
+            XCTAssertFalse(engine.isNumberComplete, "數字 \(number) 尚未畫到終點前不應標記完成")
+
+            // 繼續一路畫到最後一個終點點位即可順利完成
+            var completedAtEnd = false
+            for idx in (cutoffIndex + 1)..<finalPoints.count {
+                if case .numberCompleted = engine.moveTouch(to: finalPoints[idx]) {
+                    completedAtEnd = true
+                    break
+                }
+            }
+            XCTAssertTrue(completedAtEnd, "數字 \(number) 畫到終點後應順利完成")
+            XCTAssertTrue(engine.isNumberComplete)
+        }
+    }
 }

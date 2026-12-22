@@ -73,9 +73,9 @@ final class AudioManager {
         }
     }
 
-    // MARK: - 語音提示（AVSpeechSynthesizer 英文語音 en-US）
+    // MARK: - 語音提示（AVSpeechSynthesizer 台灣國語腔調 zh-TW）
 
-    /// 以清晰、緩慢、溫和的英文語調朗讀文字
+    /// 以清晰、緩慢、溫和的台灣國語腔調朗讀文字
     func speak(_ text: String, settings: AppSettings, interrupt: Bool = true) {
         guard settings.voiceEnabled else { return }
 
@@ -84,9 +84,9 @@ final class AudioManager {
         }
 
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = preferredEnglishVoice()
+        utterance.voice = preferredTaiwanMandarinVoice()
         utterance.rate = max(0.30, min(0.55, settings.speechRate))
-        utterance.pitchMultiplier = 1.12 // 略微溫暖輕快的童趣音高
+        utterance.pitchMultiplier = 1.04 // 保持自然溫暖的台灣國語聲線
         utterance.volume = max(0.1, min(1.0, settings.soundVolume))
         utterance.preUtteranceDelay = 0.02
         utterance.postUtteranceDelay = 0.05
@@ -94,16 +94,16 @@ final class AudioManager {
         speechSynthesizer.speak(utterance)
     }
 
-    /// 無挫折溫和英文語音鼓勵（內建冷卻時間避免重複碎念造成焦慮）
+    /// 無挫折溫和台灣國語鼓勵（內建冷卻時間避免重複碎念造成焦慮）
     func speakGentleEncouragement(settings: AppSettings) {
         let now = Date().timeIntervalSinceReferenceDate
         guard now - lastGuidanceSpeechTime >= 4.5 else { return }
         lastGuidanceSpeechTime = now
 
         let prompts = [
-            "Let's try again together!",
-            "Follow the glowing dot slowly!",
-            "That's okay! Start from the bright glowing dot!"
+            "沒關係喔，我們再試一次看看！",
+            "跟著亮亮的小點點慢慢畫到終點喔！",
+            "慢慢來，從發光的小點點開始畫喔！"
         ]
         let chosen = prompts[Int(now) % prompts.count]
         speak(chosen, settings: settings, interrupt: true)
@@ -115,15 +115,37 @@ final class AudioManager {
         }
     }
 
-    private func preferredEnglishVoice() -> AVSpeechSynthesisVoice? {
-        let voices = AVSpeechSynthesisVoice.speechVoices()
-        if let enhancedUS = voices.first(where: { $0.language == "en-US" && $0.quality == .enhanced }) {
-            return enhancedUS
+    /// 嚴格優先選用台灣國語（zh-TW）聲線，特別是 Apple 台灣國語代表聲線 Meijia（美佳）
+    private func preferredTaiwanMandarinVoice() -> AVSpeechSynthesisVoice? {
+        let twVoices = AVSpeechSynthesisVoice.speechVoices().filter {
+            $0.language.lowercased() == "zh-tw"
         }
-        if let standardUS = AVSpeechSynthesisVoice(language: "en-US") {
-            return standardUS
+
+        let isMeijia: (AVSpeechSynthesisVoice) -> Bool = { voice in
+            voice.identifier.localizedCaseInsensitiveContains("meijia")
+                || voice.name.localizedCaseInsensitiveContains("meijia")
+                || voice.name.contains("美佳")
         }
-        return AVSpeechSynthesisVoice(language: "en")
+
+        if let premiumMeijia = twVoices.first(where: { $0.quality == .premium && isMeijia($0) }) {
+            return premiumMeijia
+        }
+        if let premiumTW = twVoices.first(where: { $0.quality == .premium }) {
+            return premiumTW
+        }
+        if let enhancedMeijia = twVoices.first(where: { $0.quality == .enhanced && isMeijia($0) }) {
+            return enhancedMeijia
+        }
+        if let enhancedTW = twVoices.first(where: { $0.quality == .enhanced }) {
+            return enhancedTW
+        }
+        if let standardMeijia = twVoices.first(where: isMeijia) {
+            return standardMeijia
+        }
+        if let anyTW = twVoices.first {
+            return anyTW
+        }
+        return AVSpeechSynthesisVoice(language: "zh-TW")
     }
 
     // MARK: - 溫和合成音效（無突發尖銳雜音）

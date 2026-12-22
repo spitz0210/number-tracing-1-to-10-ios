@@ -140,8 +140,8 @@ final class TracingEngine {
             return beginTouch(at: normalizedPoint)
         }
 
-        // 在合理前瞻視窗內檢查是否接近軌道，以推進脈動光點與完成度
-        let maxLookahead = max(14, points.count / 4)
+        // 使用貼合手速的局部前瞻視窗，避免在轉彎或封閉曲線（如 6、8、9、0）跳點提早結束
+        let maxLookahead = min(10, max(5, points.count / 10))
         let searchEnd = min(points.count - 1, currentPointIndex + maxLookahead)
         let searchStart = max(0, currentPointIndex - 2)
 
@@ -175,9 +175,12 @@ final class TracingEngine {
         }
 
         let progress = CGFloat(currentPointIndex) / CGFloat(points.count - 1)
+        let endPoint = points[points.count - 1]
+        let distanceToEnd = hypot(normalizedPoint.x - endPoint.x, normalizedPoint.y - endPoint.y)
 
-        // 達到完成門檻時直接完成此筆畫（保留孩子真實寫出的筆跡，不額外補畫引導線）
-        if progress >= forgivenessLevel.completionThreshold {
+        // 必須沿著筆畫一路畫到最後面，且觸控實際抵達終點圈範圍內才算完成，絕不提早結束
+        if progress >= forgivenessLevel.completionThreshold
+            && distanceToEnd <= forgivenessLevel.normalizedEndPointReachRadius {
             return finishCurrentStroke()
         }
 

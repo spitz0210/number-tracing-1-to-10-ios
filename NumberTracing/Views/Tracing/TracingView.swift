@@ -340,12 +340,15 @@ struct TracingView: View {
     }
 
     private func handleNumberCompleted() {
-        // 0.5 秒內立即給予視覺與聽覺正向回饋
+        // 音效與語音即時觸發（< 0.1 秒），並保留約 0.16 秒讓小朋友看清楚最後一筆畫到終點的成果（整體仍在 0.5 秒內）
         isFirstUnlock = store.markNumberCompleted(currentNumber)
         AudioManager.shared.playCelebrationChime(settings: store.settings)
         AudioManager.shared.speak(item.spokenCompletion, settings: store.settings, interrupt: true)
-        withAnimation(.easeOut(duration: 0.22)) {
-            showCelebration = true
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(160))
+            withAnimation(.easeOut(duration: 0.22)) {
+                showCelebration = true
+            }
         }
     }
 
@@ -388,7 +391,7 @@ struct TracingView: View {
     }
 
     private func announceCurrentNumber() {
-        AudioManager.shared.speak("Number \(item.englishWord). \(item.englishObjectPhrase). Follow the glowing dot!", settings: store.settings)
+        AudioManager.shared.speak("\(item.spokenIntro)，跟著發光的小點點慢慢畫到綠色終點喔！", settings: store.settings)
     }
 
     private func showGentlePrompt(_ message: String) {

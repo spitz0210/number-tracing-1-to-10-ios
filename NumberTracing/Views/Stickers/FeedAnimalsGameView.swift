@@ -89,7 +89,7 @@ struct FeedAnimalsGameView: View {
                         Button {
                             selectedAnimalIndex = index
                             AudioManager.shared.playSoftTap(settings: store.settings)
-                            AudioManager.shared.speak("Now it's \(friend.englishName)'s turn for a cookie!", settings: store.settings)
+                            AudioManager.shared.speak("換\(friend.name)吃餅乾囉！", settings: store.settings)
                             statusText = "\(friend.name)張開嘴巴等你餵餅乾喔！"
                         } label: {
                             HStack(spacing: 8) {
@@ -180,7 +180,7 @@ struct FeedAnimalsGameView: View {
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {
-            AudioManager.shared.speak("Welcome to Feed the Animals! Tap or drag a cookie to \(activeAnimal.englishName)!", settings: store.settings)
+            AudioManager.shared.speak("歡迎來到餵小動物吃餅乾！點一點或把餅乾拿給\(activeAnimal.name)吃喔！", settings: store.settings)
         }
     }
 
@@ -263,7 +263,7 @@ struct FeedAnimalsGameView: View {
         statusText = "吃了第 \(sessionFedCount) 塊\(treat.name)！\(activeAnimal.happyQuote)"
 
         AudioManager.shared.playCookieMunch(settings: store.settings)
-        AudioManager.shared.speak("Cookie number \(sessionFedCount)! \(activeAnimal.englishHappyQuote)", settings: store.settings)
+        AudioManager.shared.speak("吃了第\(sessionFedCount)塊喔！\(activeAnimal.happyQuote)", settings: store.settings)
 
         animalHappyBounce = true
         let heart = FloatingHeart(

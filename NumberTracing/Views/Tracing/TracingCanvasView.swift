@@ -300,9 +300,42 @@ final class TracingTouchUIView: UIView {
         drawSubtleWritingLines(in: sq, context: ctx)
         drawGuideRails(in: sq, context: ctx)
         drawActiveStrokeDirectionHints(in: sq, context: ctx)
+        drawActiveStrokeEndpointMarker(in: sq)
         drawCompletedAndActiveRainbowTrails(in: sq, context: ctx)
         drawStrokeStartNumbers(in: sq)
         drawPulseGuideDot(in: sq, context: ctx)
+    }
+
+    /// 在目前筆畫的真正終點畫出柔和綠色終點圈，讓小朋友知道要順順畫到這裡才結束
+    private func drawActiveStrokeEndpointMarker(in sq: CGRect) {
+        guard !engine.isNumberComplete,
+              let endNormalized = engine.currentGuidePoints.last else { return }
+
+        let center = toViewPoint(endNormalized)
+        let radius = sq.width * 0.036
+        let ringRect = CGRect(
+            x: center.x - radius,
+            y: center.y - radius,
+            width: radius * 2,
+            height: radius * 2
+        )
+
+        let ring = UIBezierPath(ovalIn: ringRect)
+        UIColor(red: 0.28, green: 0.66, blue: 0.41, alpha: 0.20).setFill()
+        ring.fill()
+        UIColor(red: 0.28, green: 0.66, blue: 0.41, alpha: 0.78).setStroke()
+        ring.lineWidth = 3.0
+        ring.stroke()
+
+        let dotRadius = radius * 0.36
+        let dotRect = CGRect(
+            x: center.x - dotRadius,
+            y: center.y - dotRadius,
+            width: dotRadius * 2,
+            height: dotRadius * 2
+        )
+        UIColor(red: 0.28, green: 0.66, blue: 0.41, alpha: 0.90).setFill()
+        UIBezierPath(ovalIn: dotRect).fill()
     }
 
     /// 繪製柔和的練習格參考線（幫助 5 歲兒童建立上下對齊概念）

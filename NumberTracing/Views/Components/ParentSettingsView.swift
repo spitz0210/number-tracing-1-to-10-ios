@@ -14,7 +14,7 @@ struct ParentSettingsView: View {
             Form {
                 Section {
                     Toggle("開啟柔和音效", isOn: $bindableStore.settings.soundEffectsEnabled)
-                    Toggle("開啟英文語音引導", isOn: $bindableStore.settings.voiceEnabled)
+                    Toggle("開啟台灣國語語音引導", isOn: $bindableStore.settings.voiceEnabled)
 
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
@@ -40,14 +40,14 @@ struct ParentSettingsView: View {
 
                     Button {
                         AudioManager.shared.playSoftTap(settings: store.settings)
-                        AudioManager.shared.speak("Hello! Let's practice writing numbers one to ten together!", settings: store.settings)
+                        AudioManager.shared.speak("哈囉！我們一起來練習寫數字一到十喔！", settings: store.settings)
                     } label: {
-                        Label("試聽目前的音量與語速", systemImage: "speaker.wave.2.fill")
+                        Label("試聽目前的音量與台灣國語語速", systemImage: "speaker.wave.2.fill")
                     }
                 } header: {
                     Text("聲音與感官調整")
                 } footer: {
-                    Text("所有音效皆採低刺激柔和音色，無突發刺耳聲響。")
+                    Text("優先使用台灣國語（美佳 Meijia）聲線。若想讓聲音更自然，可在 iPad「設定 → 輔助使用 → 語音內容 → 聲音 → 中文（台灣）」下載美佳進階版或優質版。")
                 }
 
                 Section("描寫引導與視覺回饋") {

@@ -17,16 +17,21 @@ struct NumberItem: Identifiable, Hashable, Sendable {
     let accentHex: String
     let softBackgroundHex: String
 
+    /// 台灣國語量詞讀法（2 搭配量詞時自然讀作「兩」）
+    var taiwanQuantityWord: String {
+        id == 2 ? "兩" : chineseWord
+    }
+
     var spokenIntro: String {
-        "\(englishWord). \(englishObjectPhrase)!"
+        "數字\(chineseWord)，\(taiwanQuantityWord)\(measureWord)\(objectName)"
     }
 
     var spokenCompletion: String {
-        "Great job! You wrote number \(englishWord)! You unlocked the \(englishStickerTitle) sticker!"
+        "太棒了喔！你寫出數字\(chineseWord)了！獲得一張\(stickerTitle)貼紙！"
     }
 
     var spokenTotalPhrase: String {
-        id == 1 ? "There is \(englishObjectPhrase)!" : "There are \(englishObjectPhrase)!"
+        "一共有\(taiwanQuantityWord)\(measureWord)\(objectName)喔！"
     }
 
     var accentColor: Color {
