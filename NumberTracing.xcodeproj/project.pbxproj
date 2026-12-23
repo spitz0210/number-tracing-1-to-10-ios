@@ -24,7 +24,6 @@
 		077B08B3BD9F09C080C813F0 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A48CBD55DDF13643DA82C98A /* HomeView.swift */; };
 		674CC21E2B4B7F4B3DAC2E43 /* FreehandPracticeCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6E9FC4D84231EE71904B607 /* FreehandPracticeCanvasView.swift */; };
 		652F8ACCE7A51038D7A33C0E /* PracticeModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B94914CA00D8503D3CA23B47 /* PracticeModeView.swift */; };
-		B1A6FF729A53DAA001ED1568 /* FeedAnimalsGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3AAD62AB446B6758E13B10 /* FeedAnimalsGameView.swift */; };
 		0A5E7C21C1FFF44388A89915 /* StickerBookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E6B7310CC072F3D1C407408 /* StickerBookView.swift */; };
 		9BD4923A2DA1FC67952A521B /* CelebrationOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9075BDB4A8AC4A4F2AB3EEF2 /* CelebrationOverlayView.swift */; };
 		EA9D934B73FE0636BBC0F954 /* ParticleOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39946FC6D28A31F88A6D7C3A /* ParticleOverlayView.swift */; };
@@ -63,7 +62,6 @@
 		A48CBD55DDF13643DA82C98A /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HomeView.swift"; path = "NumberTracing/Views/Home/HomeView.swift"; sourceTree = SOURCE_ROOT; };
 		A6E9FC4D84231EE71904B607 /* FreehandPracticeCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FreehandPracticeCanvasView.swift"; path = "NumberTracing/Views/Practice/FreehandPracticeCanvasView.swift"; sourceTree = SOURCE_ROOT; };
 		B94914CA00D8503D3CA23B47 /* PracticeModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PracticeModeView.swift"; path = "NumberTracing/Views/Practice/PracticeModeView.swift"; sourceTree = SOURCE_ROOT; };
-		2A3AAD62AB446B6758E13B10 /* FeedAnimalsGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FeedAnimalsGameView.swift"; path = "NumberTracing/Views/Stickers/FeedAnimalsGameView.swift"; sourceTree = SOURCE_ROOT; };
 		0E6B7310CC072F3D1C407408 /* StickerBookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StickerBookView.swift"; path = "NumberTracing/Views/Stickers/StickerBookView.swift"; sourceTree = SOURCE_ROOT; };
 		9075BDB4A8AC4A4F2AB3EEF2 /* CelebrationOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CelebrationOverlayView.swift"; path = "NumberTracing/Views/Tracing/CelebrationOverlayView.swift"; sourceTree = SOURCE_ROOT; };
 		39946FC6D28A31F88A6D7C3A /* ParticleOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ParticleOverlayView.swift"; path = "NumberTracing/Views/Tracing/ParticleOverlayView.swift"; sourceTree = SOURCE_ROOT; };
@@ -133,7 +131,6 @@
 				A48CBD55DDF13643DA82C98A /* HomeView.swift */,
 				A6E9FC4D84231EE71904B607 /* FreehandPracticeCanvasView.swift */,
 				B94914CA00D8503D3CA23B47 /* PracticeModeView.swift */,
-				2A3AAD62AB446B6758E13B10 /* FeedAnimalsGameView.swift */,
 				0E6B7310CC072F3D1C407408 /* StickerBookView.swift */,
 				9075BDB4A8AC4A4F2AB3EEF2 /* CelebrationOverlayView.swift */,
 				39946FC6D28A31F88A6D7C3A /* ParticleOverlayView.swift */,
@@ -271,7 +268,6 @@
 				077B08B3BD9F09C080C813F0 /* HomeView.swift in Sources */,
 				674CC21E2B4B7F4B3DAC2E43 /* FreehandPracticeCanvasView.swift in Sources */,
 				652F8ACCE7A51038D7A33C0E /* PracticeModeView.swift in Sources */,
-				B1A6FF729A53DAA001ED1568 /* FeedAnimalsGameView.swift in Sources */,
 				0A5E7C21C1FFF44388A89915 /* StickerBookView.swift in Sources */,
 				9BD4923A2DA1FC67952A521B /* CelebrationOverlayView.swift in Sources */,
 				EA9D934B73FE0636BBC0F954 /* ParticleOverlayView.swift in Sources */,

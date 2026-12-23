@@ -4,7 +4,6 @@ import SwiftUI
 struct CelebrationOverlayView: View {
     let item: NumberItem
     let isFirstUnlock: Bool
-    let isAllStickersUnlocked: Bool
     let calmSensoryMode: Bool
 
     let onReplay: () -> Void
@@ -93,8 +92,8 @@ struct CelebrationOverlayView: View {
 
                     Button(action: onNextNumber) {
                         Label(
-                            item.id < 10 ? "下一個 (\(item.id + 1))" : (isAllStickersUnlocked ? "玩小遊戲" : "回主選單"),
-                            systemImage: item.id < 10 ? "arrow.right.circle.fill" : "sparkles"
+                            item.id < 10 ? "下一個 (\(item.id + 1))" : "返回首頁",
+                            systemImage: item.id < 10 ? "arrow.right.circle.fill" : "house.fill"
                         )
                         .font(.system(size: 17, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)

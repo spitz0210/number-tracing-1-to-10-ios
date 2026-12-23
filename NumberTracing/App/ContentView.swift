@@ -5,7 +5,6 @@ enum AppRoute: Hashable {
     case tracing(Int)
     case practiceMode(Int)
     case stickerBook
-    case feedAnimalsGame
 }
 
 /// 根視圖與固定可預測的頁面切換容器（所有操作頁面皆支援一鍵返回首頁）
@@ -24,9 +23,6 @@ struct ContentView: View {
                 },
                 onOpenStickers: {
                     path.append(.stickerBook)
-                },
-                onOpenMiniGame: {
-                    path.append(.feedAnimalsGame)
                 }
             )
             .navigationDestination(for: AppRoute.self) { route in
@@ -39,9 +35,6 @@ struct ContentView: View {
                         },
                         onNavigateToStickers: {
                             path = [.stickerBook]
-                        },
-                        onNavigateToMiniGame: {
-                            path = [.feedAnimalsGame]
                         }
                     )
 
@@ -58,18 +51,8 @@ struct ContentView: View {
                         onReturnHome: {
                             path.removeAll()
                         },
-                        onOpenMiniGame: {
-                            path.append(.feedAnimalsGame)
-                        },
                         onPracticeNumber: { number in
                             path = [.tracing(number)]
-                        }
-                    )
-
-                case .feedAnimalsGame:
-                    FeedAnimalsGameView(
-                        onReturnHome: {
-                            path.removeAll()
                         }
                     )
                 }

@@ -1,12 +1,11 @@
 import SwiftUI
 
-/// 專屬貼紙收集冊（Sticker Book）：完成 1 至 10 即可解鎖全部貼紙與「請小動物吃水果」互動小遊戲
+/// 專屬貼紙收集冊（Sticker Book）：完成 1 至 10 即可解鎖全部吉卜力風格專屬貼紙
 struct StickerBookView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
     let onReturnHome: () -> Void
-    let onOpenMiniGame: () -> Void
     let onPracticeNumber: (Int) -> Void
 
     @State private var bouncingStickerId: Int?
@@ -19,7 +18,7 @@ struct StickerBookView: View {
             VStack(spacing: 18) {
                 topBar
 
-                miniGameBanner
+                stickerProgressBanner
 
                 GeometryReader { proxy in
                     let isWide = proxy.size.width >= 760
@@ -83,17 +82,16 @@ struct StickerBookView: View {
         }
     }
 
-    private var miniGameBanner: some View {
+    private var stickerProgressBanner: some View {
         HStack(spacing: 16) {
-            if store.isMiniGameUnlocked {
-                UnitIllustrationView(assetName: "unit_2_apple", fallbackEmoji: "🍎", size: 54)
-            } else {
-                Text("🎁")
-                    .font(.system(size: 40))
-            }
+            UnitIllustrationView(
+                assetName: "unit_5_star",
+                fallbackEmoji: "🌟",
+                size: 54
+            )
 
-            VStack(alignment: .leading, spacing: 4) {
-                Text(store.isMiniGameUnlocked ? "全部 10 張收集完成！小遊戲解鎖囉！" : "收集滿 10 張貼紙，就能玩「請小動物吃水果」！")
+            VStack(alignment: .leading, spacing: 6) {
+                Text(store.isAllStickersCollected ? "太棒了！全部 10 張貼紙都收集完成囉！" : "每完成一個數字描寫，就能收集一張專屬貼紙喔！")
                     .font(.system(size: 18, weight: .bold, design: .rounded))
                     .foregroundStyle(SensoryTheme.primaryInk)
 
@@ -103,32 +101,15 @@ struct StickerBookView: View {
             }
 
             Spacer()
-
-            if store.isMiniGameUnlocked {
-                Button {
-                    AudioManager.shared.playCelebrationChime(settings: store.settings)
-                    onOpenMiniGame()
-                } label: {
-                    Label("開始請吃水果", systemImage: "play.fill")
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 13)
-                        .background(
-                            Capsule()
-                                .fill(Color(hex: "#48A868"))
-                        )
-                }
-            }
         }
         .padding(18)
         .background(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(store.isMiniGameUnlocked ? Color(hex: "#EAF7EE") : Color(hex: "#FFF8E1"))
+                .fill(store.isAllStickersCollected ? Color(hex: "#EAF7EE") : Color(hex: "#FFF8E1"))
                 .overlay(
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
                         .stroke(
-                            store.isMiniGameUnlocked ? Color(hex: "#48A868").opacity(0.45) : Color(hex: "#F2CF66"),
+                            store.isAllStickersCollected ? Color(hex: "#48A868").opacity(0.45) : Color(hex: "#F2CF66"),
                             lineWidth: 2
                         )
                 )

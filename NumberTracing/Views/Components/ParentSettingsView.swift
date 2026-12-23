@@ -86,7 +86,7 @@ struct ParentSettingsView: View {
                         store.unlockAllStickersForPreview()
                         AudioManager.shared.playCelebrationChime(settings: store.settings)
                     } label: {
-                        Label("解鎖全部貼紙與小遊戲（家長預覽用）", systemImage: "star.circle.fill")
+                        Label("解鎖全部貼紙（家長預覽用）", systemImage: "star.circle.fill")
                     }
 
                     Button(role: .destructive) {

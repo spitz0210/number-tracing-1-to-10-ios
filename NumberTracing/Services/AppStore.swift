@@ -9,7 +9,6 @@ final class AppStore {
         static let unlockedNumbers = "number_tracing_unlocked_numbers_v1"
         static let completionCounts = "number_tracing_completion_counts_v1"
         static let settings = "number_tracing_settings_v1"
-        static let fruitsFed = "number_tracing_fruits_fed_v1"
         static let practiceCurrentRounds = "number_tracing_practice_rounds_v1"
         static let practiceCompletedSets = "number_tracing_practice_sets_v1"
     }
@@ -24,12 +23,6 @@ final class AppStore {
 
     var settings: AppSettings {
         didSet { saveSettings() }
-    }
-
-    var totalFruitsFed: Int {
-        didSet {
-            UserDefaults.standard.set(totalFruitsFed, forKey: StorageKey.fruitsFed)
-        }
     }
 
     /// 每個數字目前的運筆練習回合（1...10）
@@ -65,8 +58,6 @@ final class AppStore {
             self.settings = AppSettings()
         }
 
-        self.totalFruitsFed = defaults.integer(forKey: StorageKey.fruitsFed)
-
         if let data = defaults.data(forKey: StorageKey.practiceCurrentRounds),
            let decoded = try? JSONDecoder().decode([Int: Int].self, from: data) {
             self.practiceCurrentRounds = decoded
@@ -86,8 +77,8 @@ final class AppStore {
         unlockedStickerNumbers.count
     }
 
-    /// 收集滿 10 張貼紙即解鎖「請小動物吃水果」互動小遊戲
-    var isMiniGameUnlocked: Bool {
+    /// 是否已收集滿全部 10 張貼紙
+    var isAllStickersCollected: Bool {
         unlockedStickerNumbers.count >= 10
     }
 
@@ -129,12 +120,11 @@ final class AppStore {
     func resetProgress() {
         unlockedStickerNumbers = []
         completionCounts = [:]
-        totalFruitsFed = 0
         practiceCurrentRounds = [:]
         practiceCompletedSets = [:]
     }
 
-    /// 家長／測試功能：快速解鎖全 10 張貼紙以預覽收集冊與互動小遊戲
+    /// 家長／測試功能：快速解鎖全 10 張貼紙以預覽收集冊
     func unlockAllStickersForPreview() {
         unlockedStickerNumbers = Set(1...10)
     }

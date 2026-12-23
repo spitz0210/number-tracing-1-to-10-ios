@@ -7,7 +7,6 @@ struct HomeView: View {
     let onSelectNumber: (Int) -> Void
     let onOpenPracticeMode: () -> Void
     let onOpenStickers: () -> Void
-    let onOpenMiniGame: () -> Void
 
     @State private var showParentSettings = false
 
@@ -108,27 +107,6 @@ struct HomeView: View {
                         )
                         .shadow(color: Color.black.opacity(0.05), radius: 5, x: 0, y: 2)
                 )
-            }
-
-            if store.isMiniGameUnlocked {
-                Button {
-                    AudioManager.shared.playSoftTap(settings: store.settings)
-                    onOpenMiniGame()
-                } label: {
-                    HStack(spacing: 6) {
-                        Text("🍎")
-                        Text("吃水果")
-                            .font(.system(size: 16, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 11)
-                    .background(
-                        Capsule()
-                            .fill(Color(hex: "#48A868"))
-                            .shadow(color: Color.black.opacity(0.08), radius: 5, x: 0, y: 2)
-                    )
-                }
             }
 
             // 家長控制（需長按 2 秒）

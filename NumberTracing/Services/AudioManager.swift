@@ -318,18 +318,6 @@ final class AudioManager {
         triggerSuccessHaptic()
     }
 
-    /// 請小動物吃水果的可愛清脆雙音
-    func playFruitMunch(settings: AppSettings) {
-        guard settings.soundEffectsEnabled else { return }
-        let vol = 0.22 * settings.soundVolume
-        playSoftTone(frequency: 523.25, duration: 0.10, amplitude: vol)
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(80))
-            self.playSoftTone(frequency: 783.99, duration: 0.16, amplitude: vol)
-        }
-        triggerLightHaptic()
-    }
-
     private func playSoftTone(frequency: Double, duration: Double, amplitude: Float) {
         guard amplitude > 0.001 else { return }
         ensureEngineRunning()

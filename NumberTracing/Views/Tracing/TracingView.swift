@@ -8,18 +8,15 @@ struct TracingView: View {
     @State private var currentNumber: Int
     let onReturnHome: () -> Void
     let onNavigateToStickers: () -> Void
-    let onNavigateToMiniGame: () -> Void
 
     init(
         currentNumber: Int,
         onReturnHome: @escaping () -> Void,
-        onNavigateToStickers: @escaping () -> Void,
-        onNavigateToMiniGame: @escaping () -> Void
+        onNavigateToStickers: @escaping () -> Void
     ) {
         self._currentNumber = State(initialValue: currentNumber)
         self.onReturnHome = onReturnHome
         self.onNavigateToStickers = onNavigateToStickers
-        self.onNavigateToMiniGame = onNavigateToMiniGame
     }
 
     @State private var progress: CGFloat = 0
@@ -70,7 +67,6 @@ struct TracingView: View {
                 CelebrationOverlayView(
                     item: item,
                     isFirstUnlock: isFirstUnlock,
-                    isAllStickersUnlocked: store.isMiniGameUnlocked,
                     calmSensoryMode: store.settings.calmSensoryMode,
                     onReplay: {
                         restartCurrentNumber()
@@ -377,12 +373,9 @@ struct TracingView: View {
     private func advanceOrFinish() {
         if currentNumber < 10 {
             switchToNumber(currentNumber + 1)
-        } else if store.isMiniGameUnlocked {
-            showCelebration = false
-            onNavigateToMiniGame()
         } else {
             showCelebration = false
-            dismiss()
+            onReturnHome()
         }
     }
 
