@@ -18,6 +18,11 @@ targets:
     platform: iOS
     sources:
       - path: NumberTracing
+        excludes:
+          - "Resources/Voices/**"
+      - path: NumberTracing/Resources/Voices
+        type: folder
+        buildPhase: resources
     info:
       path: NumberTracing/Info.plist
     settings:

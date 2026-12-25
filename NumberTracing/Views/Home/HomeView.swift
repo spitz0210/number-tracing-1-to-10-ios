@@ -122,7 +122,7 @@ struct HomeView: View {
 
         return Button {
             AudioManager.shared.playSoftTap(settings: store.settings)
-            AudioManager.shared.speak(item.spokenIntro, settings: store.settings)
+            AudioManager.shared.playVoice(.numberIntro(item.id), settings: store.settings)
             onSelectNumber(item.id)
         } label: {
             ZStack(alignment: .topTrailing) {

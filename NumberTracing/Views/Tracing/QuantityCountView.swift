@@ -11,8 +11,6 @@ struct QuantityCountView: View {
     @State private var autoCountTask: Task<Void, Never>?
     @State private var gentleFloat = false
 
-    private let taiwanCountWords = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
-
     private var columns: [GridItem] {
         let count: Int
         switch item.id {
@@ -161,11 +159,10 @@ struct QuantityCountView: View {
         activeBounceIndex = index
 
         AudioManager.shared.playCountNote(step: countNow, settings: settings)
-        let word = countNow < taiwanCountWords.count ? taiwanCountWords[countNow] : "\(countNow)"
         if countNow == item.id {
-            AudioManager.shared.speak("\(word)！\(item.spokenTotalPhrase)", settings: settings)
+            AudioManager.shared.playVoice(.countLastWithTotal(item.id), settings: settings)
         } else {
-            AudioManager.shared.speak(word, settings: settings)
+            AudioManager.shared.playVoice(.count(countNow), settings: settings)
         }
 
         Task { @MainActor in
@@ -187,17 +184,16 @@ struct QuantityCountView: View {
                 countedIndices.insert(idx)
                 activeBounceIndex = idx
                 AudioManager.shared.playCountNote(step: idx, settings: settings)
-                let word = idx < taiwanCountWords.count ? taiwanCountWords[idx] : "\(idx)"
-                AudioManager.shared.speak(word, settings: settings, interrupt: true)
+                AudioManager.shared.playVoice(.count(idx), settings: settings, interrupt: true)
 
-                try? await Task.sleep(for: .milliseconds(720))
+                try? await Task.sleep(for: .milliseconds(680))
                 if activeBounceIndex == idx {
                     activeBounceIndex = nil
                 }
             }
 
             guard !Task.isCancelled else { return }
-            AudioManager.shared.speak(item.spokenTotalPhrase, settings: settings)
+            AudioManager.shared.playVoice(.countTotal(item.id), settings: settings)
             isAutoCounting = false
         }
     }

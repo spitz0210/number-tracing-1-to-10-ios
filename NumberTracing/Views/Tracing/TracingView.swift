@@ -278,6 +278,7 @@ struct TracingView: View {
                 onStrokeCompleted: {
                     lastInteractionDate = Date()
                     AudioManager.shared.playStrokeComplete(settings: store.settings)
+                    AudioManager.shared.playStrokePraise(settings: store.settings)
                     showGentlePrompt("做得很好！接著寫下一筆喔！")
                 },
                 onNumberCompleted: {
@@ -380,7 +381,7 @@ struct TracingView: View {
     }
 
     private func announceCurrentNumber() {
-        AudioManager.shared.speak("\(item.spokenIntro)，跟著發光的小點點慢慢畫到綠色終點喔！", settings: store.settings)
+        AudioManager.shared.playVoice(.tracingPrompt(currentNumber), settings: store.settings)
     }
 
     private func showGentlePrompt(_ message: String) {

@@ -549,9 +549,9 @@ struct PracticeModeView: View {
 
     private func announceCurrentStage() {
         if session.hasFaintOutline {
-            AudioManager.shared.speak("練習寫數字\(item.chineseWord)，照著底下淡淡的輪廓慢慢寫喔！", settings: store.settings)
+            AudioManager.shared.playVoice(.practiceOutline(selectedNumber), settings: store.settings)
         } else {
-            AudioManager.shared.speak("練習寫數字\(item.chineseWord)，在白紙上自己寫寫看喔！", settings: store.settings)
+            AudioManager.shared.playVoice(.practiceFreehand(selectedNumber), settings: store.settings)
         }
     }
 }

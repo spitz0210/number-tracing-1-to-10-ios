@@ -184,4 +184,39 @@ final class TracingEngineTests: XCTestCase {
             XCTAssertTrue(engine.isNumberComplete)
         }
     }
+
+    func testAllBundledBilingualVoiceClipsExistInAppBundle() {
+        let appBundle = Bundle(for: AppStore.self)
+        for style in VoiceStyle.bundledPacks {
+            for clip in VoiceClip.allClips {
+                let url = AudioManager.voiceClipURL(for: clip, style: style, in: appBundle)
+                XCTAssertNotNil(url, "缺少語音檔：\(style.rawValue)_\(clip.clipKey).m4a")
+            }
+        }
+    }
+
+    func testVoicePlaybackRateMappingAndLegacySettingsDecoding() throws {
+        XCTAssertEqual(AudioManager.playbackRate(for: 0.42), 1.0, accuracy: 0.001)
+        XCTAssertGreaterThanOrEqual(AudioManager.playbackRate(for: 0.30), 0.80)
+        XCTAssertLessThanOrEqual(AudioManager.playbackRate(for: 0.52), 1.15)
+
+        // 模擬舊版 UserDefaults JSON（尚未包含 voiceStyle 欄位）
+        let legacyJSON = """
+        {
+            "soundVolume": 0.65,
+            "speechRate": 0.40,
+            "voiceEnabled": true,
+            "soundEffectsEnabled": true,
+            "forgivenessLevel": "extraGentle",
+            "trailStyle": "rainbowMeteor",
+            "requireParentalLockToExitTracing": false,
+            "calmSensoryMode": false
+        }
+        """.data(using: .utf8)!
+
+        let decoded = try JSONDecoder().decode(AppSettings.self, from: legacyJSON)
+        XCTAssertEqual(decoded.voiceStyle, .livelySister)
+        XCTAssertEqual(decoded.soundVolume, 0.65, accuracy: 0.001)
+        XCTAssertFalse(decoded.requireParentalLockToExitTracing)
+    }
 }

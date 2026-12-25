@@ -14,7 +14,22 @@ struct ParentSettingsView: View {
             Form {
                 Section {
                     Toggle("開啟柔和音效", isOn: $bindableStore.settings.soundEffectsEnabled)
-                    Toggle("開啟台灣國語語音引導", isOn: $bindableStore.settings.voiceEnabled)
+                    Toggle("開啟生動語音引導與稱讚", isOn: $bindableStore.settings.voiceEnabled)
+
+                    if store.settings.voiceEnabled {
+                        Picker("語音角色", selection: $bindableStore.settings.voiceStyle) {
+                            ForEach(VoiceStyle.allCases) { style in
+                                Label(style.displayName, systemImage: style.symbolName).tag(style)
+                            }
+                        }
+                        .onChange(of: store.settings.voiceStyle) { _, _ in
+                            AudioManager.shared.playVoiceSequence([.preview, .enPreview], settings: store.settings)
+                        }
+
+                        Text(store.settings.voiceStyle.shortDescription)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
 
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
@@ -40,14 +55,14 @@ struct ParentSettingsView: View {
 
                     Button {
                         AudioManager.shared.playSoftTap(settings: store.settings)
-                        AudioManager.shared.speak("哈囉！我們一起來練習寫數字一到十喔！", settings: store.settings)
+                        AudioManager.shared.playVoiceSequence([.preview, .enPreview], settings: store.settings)
                     } label: {
-                        Label("試聽目前的音量與台灣國語語速", systemImage: "speaker.wave.2.fill")
+                        Label("試聽台灣國語引導與英文稱讚", systemImage: "speaker.wave.2.fill")
                     }
                 } header: {
                     Text("聲音與感官調整")
                 } footer: {
-                    Text("優先使用台灣國語（美佳 Meijia）聲線。若想讓聲音更自然，可在 iPad「設定 → 輔助使用 → 語音內容 → 聲音 → 中文（台灣）」下載美佳進階版或優質版。")
+                    Text("內建兩套自然生動的雙語人聲包（活潑小臻姊姊＋童趣英文、溫柔小雨老師＋親切英文），離線即可流暢播放且無突發刺耳聲響。")
                 }
 
                 Section("描寫引導與視覺回饋") {

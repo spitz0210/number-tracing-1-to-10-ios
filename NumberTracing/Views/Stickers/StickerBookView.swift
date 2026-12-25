@@ -124,7 +124,7 @@ struct StickerBookView: View {
             if unlocked {
                 bouncingStickerId = item.id
                 AudioManager.shared.playCountNote(step: item.id, settings: store.settings)
-                AudioManager.shared.speak("數字\(item.chineseWord)的\(item.stickerTitle)！\(item.stickerMessage)", settings: store.settings)
+                AudioManager.shared.playVoice(.stickerUnlocked(item.id), settings: store.settings)
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(350))
                     if bouncingStickerId == item.id {
@@ -133,7 +133,7 @@ struct StickerBookView: View {
                 }
             } else {
                 AudioManager.shared.playSoftTap(settings: store.settings)
-                AudioManager.shared.speak("寫完數字\(item.chineseWord)，就可以拿到\(item.stickerTitle)貼紙喔！", settings: store.settings)
+                AudioManager.shared.playVoice(.stickerLocked(item.id), settings: store.settings)
                 onPracticeNumber(item.id)
             }
         } label: {

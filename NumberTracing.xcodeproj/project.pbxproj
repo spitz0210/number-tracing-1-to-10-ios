@@ -15,6 +15,7 @@
 		9350BA152179FA411001E81C /* PracticeProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = F892AEEFFDDBFEED1B5DFA42 /* PracticeProgress.swift */; };
 		2AD631E194A3BD02BE17ADEA /* StrokeDefinition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8992D6A3793D88414DEC25F0 /* StrokeDefinition.swift */; };
 		EDA827941F2D5D587424737F /* TracingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D7B521A25E74B8948648CBB /* TracingModels.swift */; };
+		B3A1E9C2D4F567890123456A /* VoiceClip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3A1E9C2D4F567890123456B /* VoiceClip.swift */; };
 		8628DD3F2AAB08FFAA36EFEA /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F94EBA6F55C6B1F7F836E020 /* AppStore.swift */; };
 		1FC93E3F56866DEE29E138CF /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7781E0E7459F3DA3F7588C /* AudioManager.swift */; };
 		C1F350733EDB534800C5FB0A /* SensoryTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72275718F3DCFB227E5FB6BD /* SensoryTheme.swift */; };
@@ -31,6 +32,7 @@
 		F54D3C7A41F4422084510811 /* TracingCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9D4582977228BC021B694E4 /* TracingCanvasView.swift */; };
 		432544ED21AA5F47658367DE /* TracingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BD5E269282757A963F3B50 /* TracingView.swift */; };
 		59B3141F61BB3A2B39044544 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 076817326A32C80C22FC6087 /* Assets.xcassets */; };
+		C4B2F0D3E5A678901234567C /* Voices in Resources */ = {isa = PBXBuildFile; fileRef = C4B2F0D3E5A678901234567D /* Voices */; };
 		270BEA1892F8D225C60F09B7 /* TracingEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6788F3252352D045A2B4A265 /* TracingEngineTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -53,6 +55,7 @@
 		F892AEEFFDDBFEED1B5DFA42 /* PracticeProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PracticeProgress.swift"; path = "NumberTracing/Models/PracticeProgress.swift"; sourceTree = SOURCE_ROOT; };
 		8992D6A3793D88414DEC25F0 /* StrokeDefinition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StrokeDefinition.swift"; path = "NumberTracing/Models/StrokeDefinition.swift"; sourceTree = SOURCE_ROOT; };
 		8D7B521A25E74B8948648CBB /* TracingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TracingModels.swift"; path = "NumberTracing/Models/TracingModels.swift"; sourceTree = SOURCE_ROOT; };
+		B3A1E9C2D4F567890123456B /* VoiceClip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VoiceClip.swift"; path = "NumberTracing/Models/VoiceClip.swift"; sourceTree = SOURCE_ROOT; };
 		F94EBA6F55C6B1F7F836E020 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppStore.swift"; path = "NumberTracing/Services/AppStore.swift"; sourceTree = SOURCE_ROOT; };
 		BA7781E0E7459F3DA3F7588C /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AudioManager.swift"; path = "NumberTracing/Services/AudioManager.swift"; sourceTree = SOURCE_ROOT; };
 		72275718F3DCFB227E5FB6BD /* SensoryTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SensoryTheme.swift"; path = "NumberTracing/Theme/SensoryTheme.swift"; sourceTree = SOURCE_ROOT; };
@@ -69,6 +72,7 @@
 		C9D4582977228BC021B694E4 /* TracingCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TracingCanvasView.swift"; path = "NumberTracing/Views/Tracing/TracingCanvasView.swift"; sourceTree = SOURCE_ROOT; };
 		89BD5E269282757A963F3B50 /* TracingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TracingView.swift"; path = "NumberTracing/Views/Tracing/TracingView.swift"; sourceTree = SOURCE_ROOT; };
 		076817326A32C80C22FC6087 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "NumberTracing/Resources/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		C4B2F0D3E5A678901234567D /* Voices */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "Voices"; path = "NumberTracing/Resources/Voices"; sourceTree = SOURCE_ROOT; };
 		427F97C81BC21FD74DA61907 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "NumberTracing/Info.plist"; sourceTree = SOURCE_ROOT; };
 		6788F3252352D045A2B4A265 /* TracingEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TracingEngineTests.swift"; path = "NumberTracingTests/TracingEngineTests.swift"; sourceTree = SOURCE_ROOT; };
 		7BCCADA3021C07D12E775CB5 /* NumberTracing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NumberTracing.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -122,6 +126,7 @@
 				F892AEEFFDDBFEED1B5DFA42 /* PracticeProgress.swift */,
 				8992D6A3793D88414DEC25F0 /* StrokeDefinition.swift */,
 				8D7B521A25E74B8948648CBB /* TracingModels.swift */,
+				B3A1E9C2D4F567890123456B /* VoiceClip.swift */,
 				F94EBA6F55C6B1F7F836E020 /* AppStore.swift */,
 				BA7781E0E7459F3DA3F7588C /* AudioManager.swift */,
 				72275718F3DCFB227E5FB6BD /* SensoryTheme.swift */,
@@ -138,6 +143,7 @@
 				C9D4582977228BC021B694E4 /* TracingCanvasView.swift */,
 				89BD5E269282757A963F3B50 /* TracingView.swift */,
 				076817326A32C80C22FC6087 /* Assets.xcassets */,
+				C4B2F0D3E5A678901234567D /* Voices */,
 				427F97C81BC21FD74DA61907 /* Info.plist */,
 			);
 			name = NumberTracing;
@@ -234,6 +240,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				59B3141F61BB3A2B39044544 /* Assets.xcassets in Resources */,
+				C4B2F0D3E5A678901234567C /* Voices in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -259,6 +266,7 @@
 				9350BA152179FA411001E81C /* PracticeProgress.swift in Sources */,
 				2AD631E194A3BD02BE17ADEA /* StrokeDefinition.swift in Sources */,
 				EDA827941F2D5D587424737F /* TracingModels.swift in Sources */,
+				B3A1E9C2D4F567890123456A /* VoiceClip.swift in Sources */,
 				8628DD3F2AAB08FFAA36EFEA /* AppStore.swift in Sources */,
 				1FC93E3F56866DEE29E138CF /* AudioManager.swift in Sources */,
 				C1F350733EDB534800C5FB0A /* SensoryTheme.swift in Sources */,

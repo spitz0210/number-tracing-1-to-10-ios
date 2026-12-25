@@ -2,8 +2,10 @@ import Foundation
 import AVFoundation
 import UIKit
 
-/// 低延遲、無壓力的柔和音效與繁體中文語音管理員
-/// 採用 AVAudioEngine 即時合成柔和木琴／鈴聲波形，不依賴外部音檔，確保 0.5 秒內即時回饋
+/// 低延遲、無壓力的柔和音效與生動雙語人聲語音管理員
+/// - 優先播放內建高音質台灣國語＋活潑英文神經網路人聲（活潑小臻姊姊／溫柔小雨老師）
+/// - 支援無失真保調倍速微調、多片段無縫串接，並保留 iOS 高音質（Premium/Enhanced）系統語音備援
+/// - 採用 AVAudioEngine 即時合成柔和木琴／鈴聲波形，確保 0.5 秒內即時正向回饋
 @MainActor
 final class AudioManager {
     static let shared = AudioManager()
@@ -16,8 +18,16 @@ final class AudioManager {
     private var audioFormat: AVAudioFormat?
     private var isEngineConfigured = false
 
+    private var voicePlayer: AVAudioPlayer?
+    private var voiceDelegateProxy: VoicePlayerDelegateProxy?
+    private var queuedClips: [VoiceClip] = []
+    private var activeVoiceSettings: AppSettings = AppSettings()
+
     private var lastSparkleSoundTime: TimeInterval = 0
     private var lastGuidanceSpeechTime: TimeInterval = 0
+    private var lastStrokePraiseTime: TimeInterval = 0
+    private var encourageCounter: Int = 0
+    private var strokePraiseCounter: Int = 0
     private var lastTracingPraiseIndex: Int = -1
     private var lastPracticePraiseIndex: Int = -1
     private var lastTenRoundPraiseIndex: Int = -1
@@ -31,12 +41,17 @@ final class AudioManager {
     private init() {
         configureAudioSession()
         configureEngineIfNeeded()
+        voiceDelegateProxy = VoicePlayerDelegateProxy { [weak self] in
+            Task { @MainActor in
+                self?.playNextQueuedClip()
+            }
+        }
     }
 
     private func configureAudioSession() {
         do {
             let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, mode: .spokenAudio, options: [.mixWithOthers, .duckOthers])
+            try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
             try session.setActive(true)
         } catch {
             // 模擬器或系統受限環境下保持靜默降級，不影響主功能
@@ -76,23 +91,141 @@ final class AudioManager {
         }
     }
 
-    // MARK: - 語音提示（AVSpeechSynthesizer 台灣國語腔調 zh-TW）
+    // MARK: - 內建高音質神經網路雙語人聲播放
 
-    /// 以清晰、緩慢、溫和的台灣國語腔調朗讀文字
-    func speak(_ text: String, settings: AppSettings, interrupt: Bool = true) {
+    /// 播放具名語音片段（台灣國語引導或活潑英文稱讚）
+    func playVoice(_ clip: VoiceClip, settings: AppSettings, interrupt: Bool = true) {
+        playVoiceSequence([clip], settings: settings, interrupt: interrupt)
+    }
+
+    /// 依序流暢串接播放多個語音片段
+    func playVoiceSequence(_ clips: [VoiceClip], settings: AppSettings, interrupt: Bool = true) {
+        guard settings.voiceEnabled, !clips.isEmpty else { return }
+
+        if interrupt {
+            stopSpeaking()
+        }
+
+        activeVoiceSettings = settings
+
+        // 若使用者選擇系統語音，改以高音質 AVSpeechSynthesizer 依序朗讀
+        if settings.voiceStyle == .systemVoice {
+            for (index, clip) in clips.enumerated() {
+                let shouldInterrupt = interrupt && index == 0
+                if clip.isEnglish {
+                    speakEnglish(clip.fallbackText, settings: settings, interrupt: shouldInterrupt)
+                } else {
+                    speak(clip.fallbackText, settings: settings, mood: clip.mood, interrupt: shouldInterrupt)
+                }
+            }
+            return
+        }
+
+        if interrupt || (voicePlayer?.isPlaying != true && !speechSynthesizer.isSpeaking) {
+            queuedClips = clips
+            playNextQueuedClip()
+        } else {
+            queuedClips.append(contentsOf: clips)
+        }
+    }
+
+    private func playNextQueuedClip() {
+        guard !queuedClips.isEmpty else {
+            voicePlayer = nil
+            return
+        }
+
+        let nextClip = queuedClips.removeFirst()
+        let settings = activeVoiceSettings
+
+        guard let url = Self.voiceClipURL(for: nextClip, style: settings.voiceStyle) else {
+            fallbackSpeak(clip: nextClip, settings: settings)
+            playNextQueuedClip()
+            return
+        }
+
+        do {
+            let player = try AVAudioPlayer(contentsOf: url)
+            player.delegate = voiceDelegateProxy
+            player.enableRate = true
+            player.rate = Self.playbackRate(for: settings.speechRate)
+            player.volume = max(0.15, min(1.0, settings.soundVolume))
+            player.prepareToPlay()
+            voicePlayer = player
+            if !player.play() {
+                fallbackSpeak(clip: nextClip, settings: settings)
+            }
+        } catch {
+            fallbackSpeak(clip: nextClip, settings: settings)
+        }
+    }
+
+    private func fallbackSpeak(clip: VoiceClip, settings: AppSettings) {
+        if clip.isEnglish {
+            speakEnglish(clip.fallbackText, settings: settings, interrupt: false)
+        } else {
+            speak(clip.fallbackText, settings: settings, mood: clip.mood, interrupt: false)
+        }
+    }
+
+    /// 將設定頁的語音速度（0.30 ~ 0.52，預設 0.42）平滑映射為自然保調倍速（0.83x ~ 1.14x）
+    nonisolated static func playbackRate(for speechRate: Float) -> Float {
+        let mapped = 1.0 + (speechRate - 0.42) * 1.4
+        return max(0.80, min(1.15, mapped))
+    }
+
+    /// 解析內建語音包音檔路徑（相容藍色資料夾參考與扁平資源結構）
+    nonisolated static func voiceClipURL(
+        for clip: VoiceClip,
+        style: VoiceStyle,
+        in bundle: Bundle = .main
+    ) -> URL? {
+        guard let folder = style.packFolderName else { return nil }
+        let resourceName = "\(folder)_\(clip.clipKey)"
+
+        if let url = bundle.url(forResource: resourceName, withExtension: "m4a", subdirectory: "Voices/\(folder)") {
+            return url
+        }
+        if let url = bundle.url(forResource: resourceName, withExtension: "m4a", subdirectory: "Voices") {
+            return url
+        }
+        return bundle.url(forResource: resourceName, withExtension: "m4a")
+    }
+
+    // MARK: - 語音提示（台灣國語腔調 zh-TW 備援與鼓勵）
+
+    /// 以清晰、緩慢、溫和的台灣國語腔調朗讀任意文字（系統語音備援）
+    func speak(
+        _ text: String,
+        settings: AppSettings,
+        mood: VoiceMood = .warm,
+        interrupt: Bool = true
+    ) {
         guard settings.voiceEnabled else { return }
 
-        if interrupt && speechSynthesizer.isSpeaking {
-            speechSynthesizer.stopSpeaking(at: .immediate)
+        if interrupt {
+            stopSpeaking()
         }
 
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = preferredTaiwanMandarinVoice()
-        utterance.rate = max(0.30, min(0.55, settings.speechRate))
-        utterance.pitchMultiplier = 1.04 // 保持自然溫暖的台灣國語聲線
-        utterance.volume = max(0.1, min(1.0, settings.soundVolume))
-        utterance.preUtteranceDelay = 0.02
-        utterance.postUtteranceDelay = 0.05
+
+        let baseRate = max(0.30, min(0.55, settings.speechRate))
+        switch mood {
+        case .cheerful:
+            utterance.rate = min(0.55, baseRate + 0.025)
+            utterance.pitchMultiplier = 1.15
+        case .warm:
+            utterance.rate = baseRate
+            utterance.pitchMultiplier = 1.08
+        case .gentle:
+            utterance.rate = max(0.30, baseRate - 0.02)
+            utterance.pitchMultiplier = 1.04
+        }
+
+        utterance.volume = max(0.15, min(1.0, settings.soundVolume))
+        utterance.preUtteranceDelay = 0.01
+        utterance.postUtteranceDelay = 0.04
 
         speechSynthesizer.speak(utterance)
     }
@@ -103,16 +236,27 @@ final class AudioManager {
         guard now - lastGuidanceSpeechTime >= 4.5 else { return }
         lastGuidanceSpeechTime = now
 
-        let prompts = [
-            "沒關係喔，我們再試一次看看！",
-            "跟著亮亮的小點點慢慢畫到終點喔！",
-            "慢慢來，從發光的小點點開始畫喔！"
-        ]
-        let chosen = prompts[Int(now) % prompts.count]
-        speak(chosen, settings: settings, interrupt: true)
+        encourageCounter = (encourageCounter % 4) + 1
+        playVoice(.encourage(encourageCounter), settings: settings, interrupt: true)
+    }
+
+    /// 多筆畫數字完成單筆時的輕快小鼓勵
+    func playStrokePraise(settings: AppSettings) {
+        let now = Date().timeIntervalSinceReferenceDate
+        guard now - lastStrokePraiseTime >= 1.8 else { return }
+        lastStrokePraiseTime = now
+
+        strokePraiseCounter = (strokePraiseCounter % 2) + 1
+        playVoice(.strokePraise(strokePraiseCounter), settings: settings, interrupt: true)
     }
 
     func stopSpeaking() {
+        queuedClips.removeAll()
+        if let player = voicePlayer, player.isPlaying {
+            player.stop()
+        }
+        voicePlayer = nil
+
         if speechSynthesizer.isSpeaking {
             speechSynthesizer.stopSpeaking(at: .immediate)
         }
@@ -151,47 +295,44 @@ final class AudioManager {
         return AVSpeechSynthesisVoice(language: "zh-TW")
     }
 
-    // MARK: - 寫完後多變的英文正向稱讚（AVSpeechSynthesizer en-US）
+    // MARK: - 寫完後多變的活潑英文正向稱讚（優先內建神經網路英文人聲，備援 en-US 高音質系統語音）
 
-    /// 以溫暖有活力的英文語音朗讀稱讚句子
+    /// 以溫暖有活力的英文語音朗讀稱讚句子（系統語音備援）
     func speakEnglish(_ text: String, settings: AppSettings, interrupt: Bool = true) {
         guard settings.voiceEnabled else { return }
 
-        if interrupt && speechSynthesizer.isSpeaking {
-            speechSynthesizer.stopSpeaking(at: .immediate)
+        if interrupt {
+            stopSpeaking()
         }
 
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = preferredEnglishVoice()
         utterance.rate = max(0.32, min(0.54, settings.speechRate + 0.02))
-        utterance.pitchMultiplier = 1.10
-        utterance.volume = max(0.1, min(1.0, settings.soundVolume))
-        utterance.preUtteranceDelay = 0.02
-        utterance.postUtteranceDelay = 0.05
+        utterance.pitchMultiplier = 1.12
+        utterance.volume = max(0.15, min(1.0, settings.soundVolume))
+        utterance.preUtteranceDelay = 0.01
+        utterance.postUtteranceDelay = 0.04
 
         speechSynthesizer.speak(utterance)
     }
 
-    /// 描寫完成一個數字時，隨機輪換各種熱情的英文稱讚（不連續重複同一句）
+    /// 描寫完成一個數字時，隨機輪換各種熱情的活潑英文稱讚（不連續重複同一句）
     func speakEnglishWritingPraise(for item: NumberItem, settings: AppSettings) {
-        let praises = [
-            "Awesome job! You wrote number \(item.englishWord)!",
-            "Way to go! You are a superstar!",
-            "Wonderful writing! I am so proud of you!",
-            "Fantastic! High five, little artist!",
-            "Amazing work! Number \(item.englishWord) looks great!",
-            "Bravo! You did an awesome job!",
-            "Yay! You are getting better and better!",
-            "Super duper! What a wonderful number \(item.englishWord)!",
-            "You nailed it! Keep up the great work!",
-            "Brilliant! You unlocked the \(item.englishStickerTitle) sticker!"
+        let candidates: [VoiceClip] = [
+            .enTracingNumber(item.id),
+            .enTracingGeneral(1),
+            .enTracingGeneral(2),
+            .enTracingGeneral(3),
+            .enTracingGeneral(4),
+            .enTracingGeneral(5),
+            .enTracingGeneral(6)
         ]
-        let idx = nextNonRepeatingIndex(count: praises.count, previous: lastTracingPraiseIndex)
+        let idx = nextNonRepeatingIndex(count: candidates.count, previous: lastTracingPraiseIndex)
         lastTracingPraiseIndex = idx
-        speakEnglish(praises[idx], settings: settings, interrupt: true)
+        playVoice(candidates[idx], settings: settings, interrupt: true)
     }
 
-    /// 運筆練習模式每寫完一次或完成 10 次時，以多變的英文稱讚鼓勵
+    /// 運筆練習模式每寫完一次或完成 10 次時，以多變的活潑英文人聲稱讚鼓勵
     func speakEnglishPracticeRoundPraise(
         round: Int,
         isAllTenDone: Bool,
@@ -199,38 +340,22 @@ final class AudioManager {
         settings: AppSettings
     ) {
         if isAllTenDone {
-            let grandPraises = [
-                "Hooray! You finished all ten times! You are a writing champion!",
-                "Unbelievable! Ten out of ten! High five, superstar!",
-                "Awesome job! You practiced number \(item.englishWord) ten times! So proud of you!",
-                "Bravo! Ten out of ten! What a fantastic writer you are!",
-                "Amazing! You did every single one! Way to go!"
-            ]
-            let idx = nextNonRepeatingIndex(count: grandPraises.count, previous: lastTenRoundPraiseIndex)
+            let idx = nextNonRepeatingIndex(count: 5, previous: lastTenRoundPraiseIndex)
             lastTenRoundPraiseIndex = idx
-            speakEnglish(grandPraises[idx], settings: settings, interrupt: true)
+            playVoice(.enGrandPraise(idx + 1), settings: settings, interrupt: true)
             return
         }
 
-        let quickPraises = [
-            "Nice job!",
-            "Awesome!",
-            "Great writing!",
-            "You rock!",
-            "Wonderful!",
-            "Fantastic!",
-            "Superstar!",
-            "Way to go!",
-            "Well done!",
-            "Amazing!"
-        ]
-        let idx = nextNonRepeatingIndex(count: quickPraises.count, previous: lastPracticePraiseIndex)
+        let idx = nextNonRepeatingIndex(count: 10, previous: lastPracticePraiseIndex)
         lastPracticePraiseIndex = idx
+        let quickClip = VoiceClip.enQuickPraise(idx + 1)
 
         if round == PracticeSessionState.outlineRounds {
-            speakEnglish("\(quickPraises[idx]) Now try writing number \(item.englishWord) on the white paper!", settings: settings, interrupt: true)
+            playVoiceSequence([quickClip, .enTryWhitePaper], settings: settings, interrupt: true)
+        } else if (1...9).contains(round) {
+            playVoiceSequence([quickClip, .enRoundComplete(round)], settings: settings, interrupt: true)
         } else {
-            speakEnglish("\(quickPraises[idx]) Round \(round) complete!", settings: settings, interrupt: true)
+            playVoice(quickClip, settings: settings, interrupt: true)
         }
     }
 
@@ -363,5 +488,18 @@ final class AudioManager {
     private func triggerSuccessHaptic() {
         let generator = UINotificationFeedbackGenerator()
         generator.notificationOccurred(.success)
+    }
+}
+
+/// 負責在一段音檔播放完畢時回呼 AudioManager 播放下一個串接片段
+private final class VoicePlayerDelegateProxy: NSObject, AVAudioPlayerDelegate, @unchecked Sendable {
+    private let onFinish: () -> Void
+
+    init(onFinish: @escaping () -> Void) {
+        self.onFinish = onFinish
+    }
+
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        onFinish()
     }
 }
