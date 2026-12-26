@@ -37,14 +37,14 @@ VOICE_PACKS = [
         zh_voice="zh-TW-HsiaoChenNeural",
         en_voice="en-US-AnaNeural",
         zh_prosody={
-            "cheerful": ("+6Hz", "-2%"),
-            "warm": ("+4Hz", "-5%"),
-            "gentle": ("+2Hz", "-8%"),
+            "cheerful": ("+3Hz", "-1%"),
+            "warm": ("+2Hz", "-4%"),
+            "gentle": ("+0Hz", "-7%"),
         },
         en_prosody={
-            "cheerful": ("+4Hz", "-2%"),
-            "warm": ("+2Hz", "-4%"),
-            "gentle": ("+0Hz", "-6%"),
+            "cheerful": ("+0Hz", "+0%"),
+            "warm": ("+0Hz", "-3%"),
+            "gentle": ("+0Hz", "-5%"),
         },
     ),
     VoicePackConfig(
@@ -52,14 +52,14 @@ VOICE_PACKS = [
         zh_voice="zh-TW-HsiaoYuNeural",
         en_voice="en-US-JennyNeural",
         zh_prosody={
-            "cheerful": ("+3Hz", "-3%"),
-            "warm": ("+2Hz", "-6%"),
-            "gentle": ("+0Hz", "-9%"),
+            "cheerful": ("+2Hz", "-2%"),
+            "warm": ("+0Hz", "-5%"),
+            "gentle": ("+0Hz", "-8%"),
         },
         en_prosody={
-            "cheerful": ("+3Hz", "-3%"),
-            "warm": ("+1Hz", "-5%"),
-            "gentle": ("+0Hz", "-7%"),
+            "cheerful": ("+2Hz", "-2%"),
+            "warm": ("+0Hz", "-4%"),
+            "gentle": ("+0Hz", "-6%"),
         },
     ),
 ]
@@ -167,9 +167,9 @@ def trim_normalize_to_m4a(src_mp3: Path, dst_m4a: Path) -> None:
         resampler = av.AudioResampler(format="s16", layout="mono", rate=target_sr)
         for frame in container.decode(stream):
             for rframe in resampler.resample(frame):
-                samples.frombytes(bytes(rframe.planes[0]))
+                samples.frombytes(bytes(rframe.planes[0])[: rframe.samples * 2])
         for rframe in resampler.resample(None):
-            samples.frombytes(bytes(rframe.planes[0]))
+            samples.frombytes(bytes(rframe.planes[0])[: rframe.samples * 2])
 
     if not samples:
         raise RuntimeError(f"Decoded empty audio from {src_mp3}")
@@ -222,7 +222,7 @@ def trim_normalize_to_m4a(src_mp3: Path, dst_m4a: Path) -> None:
     with av.open(str(tmp_m4a), mode="w", format="ipod") as out_container:
         out_stream = out_container.add_stream("aac", rate=target_sr)
         out_stream.layout = "mono"
-        out_stream.bit_rate = 48000
+        out_stream.bit_rate = 64000
 
         resampler_out = av.AudioResampler(format="fltp", layout="mono", rate=target_sr)
         chunk_size = 1024
@@ -234,7 +234,12 @@ def trim_normalize_to_m4a(src_mp3: Path, dst_m4a: Path) -> None:
             frame.sample_rate = target_sr
             frame.pts = pts
             pts += count
-            frame.planes[0].update(raw_bytes[offset * 2 : (offset + count) * 2])
+            chunk = raw_bytes[offset * 2 : (offset + count) * 2]
+            plane = frame.planes[0]
+            if len(chunk) < plane.buffer_size:
+                plane.update(chunk + b"\x00" * (plane.buffer_size - len(chunk)))
+            else:
+                plane.update(chunk)
 
             for flt_frame in resampler_out.resample(frame):
                 for packet in out_stream.encode(flt_frame):

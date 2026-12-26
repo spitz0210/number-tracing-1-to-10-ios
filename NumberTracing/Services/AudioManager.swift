@@ -147,8 +147,13 @@ final class AudioManager {
         do {
             let player = try AVAudioPlayer(contentsOf: url)
             player.delegate = voiceDelegateProxy
-            player.enableRate = true
-            player.rate = Self.playbackRate(for: settings.speechRate)
+            let rate = Self.playbackRate(for: settings.speechRate)
+            if abs(rate - 1.0) > 0.01 {
+                player.enableRate = true
+                player.rate = rate
+            } else {
+                player.enableRate = false
+            }
             player.volume = max(0.15, min(1.0, settings.soundVolume))
             player.prepareToPlay()
             voicePlayer = player
